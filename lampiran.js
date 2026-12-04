@@ -103,3 +103,47 @@ function lcUpload() {
   };
   reader.readAsDataURL(file);
 }
+
+function lcTampilKomentar() {
+  var ul = document.getElementById("lc-daftar-komentar");
+  ul.innerHTML = "";
+  var id = lcTugasAktif();
+  if (!id) return;
+  var d = lcMuatData();
+  lcDataTugas(d, id).comments.forEach(function (k, i) {
+    var li = document.createElement("li");
+    var teks = document.createElement("span");
+    teks.textContent = k.teks;
+    var hapus = document.createElement("button");
+    hapus.type = "button";
+    hapus.textContent = "Hapus";
+    hapus.addEventListener("click", function () {
+      var dd = lcMuatData();
+      lcDataTugas(dd, id).comments.splice(i, 1);
+      lcSimpanData(dd);
+      lcTampilKomentar();
+    });
+    var waktu = document.createElement("span");
+    waktu.className = "lc-waktu";
+    waktu.textContent = new Date(k.waktu).toLocaleString("id-ID");
+    li.appendChild(teks);
+    li.appendChild(hapus);
+    li.appendChild(waktu);
+    ul.appendChild(li);
+  });
+}
+
+function lcKirimKomentar() {
+  var pesan = document.getElementById("lc-pesan-komentar");
+  var kotak = document.getElementById("lc-teks");
+  var id = lcTugasAktif();
+  var teks = kotak.value.trim();
+  if (!id) { pesan.textContent = "Pilih tugas dulu."; return; }
+  if (!teks) { pesan.textContent = "Catatan tidak boleh kosong."; return; }
+  var d = lcMuatData();
+  lcDataTugas(d, id).comments.push({ teks: teks, waktu: new Date().toISOString() });
+  lcSimpanData(d);
+  kotak.value = "";
+  pesan.textContent = "Catatan tersimpan.";
+  lcTampilKomentar();
+}
