@@ -46,3 +46,60 @@ function lcIsiPilihan() {
   });
   if (terpilih) sel.value = terpilih;
 }
+
+function lcTampilFile() {
+  var ul = document.getElementById("lc-daftar-file");
+  ul.innerHTML = "";
+  var id = lcTugasAktif();
+  if (!id) return;
+  var d = lcMuatData();
+  lcDataTugas(d, id).files.forEach(function (f, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = f.data;
+    a.download = f.nama;
+    a.textContent = f.nama + " (" + Math.round(f.ukuran / 1024) + " KB)";
+    var hapus = document.createElement("button");
+    hapus.type = "button";
+    hapus.textContent = "Hapus";
+    hapus.addEventListener("click", function () {
+      var dd = lcMuatData();
+      lcDataTugas(dd, id).files.splice(i, 1);
+      lcSimpanData(dd);
+      lcTampilFile();
+    });
+    var waktu = document.createElement("span");
+    waktu.className = "lc-waktu";
+    waktu.textContent = new Date(f.waktu).toLocaleString("id-ID");
+    li.appendChild(a);
+    li.appendChild(hapus);
+    li.appendChild(waktu);
+    ul.appendChild(li);
+  });
+}
+
+function lcUpload() {
+  var pesan = document.getElementById("lc-pesan-file");
+  var input = document.getElementById("lc-file");
+  var id = lcTugasAktif();
+  var file = input.files[0];
+  if (!id) { pesan.textContent = "Pilih tugas dulu."; return; }
+  if (!file) { pesan.textContent = "Pilih file dulu."; return; }
+  if (file.size > LC_MAX) { pesan.textContent = "Ukuran file maksimal 1 MB."; return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var d = lcMuatData();
+    lcDataTugas(d, id).files.push({
+      nama: file.name, tipe: file.type, ukuran: file.size,
+      data: reader.result, waktu: new Date().toISOString()
+    });
+    if (lcSimpanData(d)) {
+      pesan.textContent = "File berhasil diupload.";
+      input.value = "";
+      lcTampilFile();
+    } else {
+      pesan.textContent = "Penyimpanan browser penuh. Hapus file lama.";
+    }
+  };
+  reader.readAsDataURL(file);
+}
