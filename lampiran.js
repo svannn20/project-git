@@ -147,3 +147,18 @@ function lcKirimKomentar() {
   pesan.textContent = "Catatan tersimpan.";
   lcTampilKomentar();
 }
+
+function lcSegarkan() {
+  lcTampilFile();
+  lcTampilKomentar();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  lcIsiPilihan();
+  lcSegarkan();
+  var sel = document.getElementById("lc-tugas");
+  sel.addEventListener("focus", lcIsiPilihan);
+  sel.addEventListener("change", lcSegarkan);
+  document.getElementById("lc-upload").addEventListener("click", lcUpload);
+  document.getElementById("lc-kirim").addEventListener("click", lcKirimKomentar);
+});
