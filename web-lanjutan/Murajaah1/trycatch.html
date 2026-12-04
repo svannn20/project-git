@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>try catch</title>
+  </head>
+  <body>
+    <script>
+      function bagi(a, b) {
+        try {
+          if (b === 0) {
+            throw new Error("Tidak boleh membagi dengan nol");
+          }
+
+          return a / b;
+        } catch (error) {
+          return error.message;
+        }
+      }
+      console.log(bagi(10, 2));
+      console.log(bagi(10, 0));
+      
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+Jenis module didalam JS ada 2 tipe
+- ES module (import dan Export)
+- Common JS (const variabel dan fungsi require())
+
+- ES module dapat berjalan dibrowser (bisa dikombinasikan dengan html)
+- CommonJS (node.JS) hanya untuk lingkungan diluar browser
+
+- [ESmodule] Jika ingin menggunakan file JS saja tanpa html maka extensi file menjadi .mjs
+- [CommonJS] Jika ingin menggunakan file JS saja tanpa html maka extensi file .JS
+
+- [ESmodule] Jika dikombinasikan dengan html maka perlu tambahan <script type="module">

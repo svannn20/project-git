@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="adminHMD professional admin dashboard template"
+    />
+    <title>Dashboard | santri</title>
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="../assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <style>
+      /* =========================================================
+         PEMBOH WALI WARNA (TEMA UNGU & OREN)
+         ========================================================= */
+
+      /* 1. DEFINE TEMA DARK (ASAL) */
+      :root,
+      [data-bs-theme="dark"],
+      body.dark-mode {
+        --bg-main: #290044;
+        --bg-sidebar: #1f0033;
+        --bg-navbar: #3b0060;
+        --bg-card: #3e3e75;
+        --accent-orange: #c65a00;
+
+        --text-primary: #ffffff;
+        --text-muted: #d1b3ff;
+        --border-color: rgba(255, 255, 255, 0.1);
+
+        --btn-bg: rgba(255, 255, 255, 0.15);
+        --btn-text: #ffffff;
+        --btn-border: rgba(255, 255, 255, 0.3);
+      }
+
+      /* 2. DEFINE TEMA LIGHT (MENYESUAIKAN DENGAN UNGU & OREN) */
+      [data-bs-theme="light"],
+      body.light-theme,
+      .light-mode {
+        --bg-main: #f3ebfc; /* Ungu pastel sangat muda */
+        --bg-sidebar: #1f0033; /* Sidebar kekal ungu gelap elegan */
+        --bg-navbar: #ffffff; /* Navbar putih bersih */
+        --bg-card: #ffffff; /* Kad/Panel putih */
+        --accent-orange: #e66000; /* Oren terang */
+
+        --text-primary: #290044; /* Teks ungu tua gelap */
+        --text-muted: #6b4c82; /* Teks sekunder ungu kelabu */
+        --border-color: rgba(62, 62, 117, 0.12);
+
+        --btn-bg: #f0e6fa;
+        --btn-text: #290044;
+        --btn-border: #d1b3ff;
+      }
+
+      /* =========================================================
+         APLIKASI KE ATAS ELEMEN HTML
+         ========================================================= */
+
+      body,
+      .admin-shell,
+      .dashboard-content,
+      .admin-main {
+        background-color: var(--bg-main) !important;
+        color: var(--text-primary) !important;
+        transition: all 0.3s ease;
+      }
+
+      /* Sidebar */
+      .admin-sidebar {
+        background-color: var(--bg-sidebar) !important;
+        transition: all 0.3s ease;
+      }
+      .admin-sidebar .nav-link {
+        color: #d1b3ff !important;
+      }
+      .admin-sidebar .nav-link.active,
+      .admin-sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+      }
+
+      /* Navbar */
+      .admin-navbar {
+        background-color: var(--bg-navbar) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        transition: all 0.3s ease;
+      }
+      .admin-navbar .profile-name,
+      .admin-navbar .icon-button {
+        color: var(--text-primary) !important;
+      }
+      .icon-button,
+      .sidebar-toggle,
+      .profile-button {
+        border-color: var(--border-color) !important;
+      }
+
+      /* Kad & Panel */
+      .metric-card,
+      .panel {
+        background-color: var(--bg-card) !important;
+        border: 1px solid var(--border-color) !important;
+        color: var(--text-primary) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      /* Penyesuaian Teks dalam Panel/Card */
+      .metric-label,
+      .metric-value,
+      .section-title,
+      .page-heading h1,
+      .panel h2,
+      .panel p,
+      .panel span {
+        color: var(--text-primary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+
+      /* Butang Input pada Jadual */
+      .btn-outline-light {
+        background-color: var(--btn-bg) !important;
+        color: var(--btn-text) !important;
+        border-color: var(--btn-border) !important;
+      }
+      .btn-outline-light:hover {
+        background-color: var(--accent-orange) !important;
+        color: #ffffff !important;
+        border-color: var(--accent-orange) !important;
+      }
+
+      /* Jadual */
+      .table {
+        color: var(--text-primary) !important;
+      }
+      .table td,
+      .table th {
+        border-color: var(--border-color) !important;
+        color: var(--text-primary) !important;
+      }
+
+      /* Bar Kemajuan (Progress Bar Oren) */
+      .progress {
+        background-color: var(--btn-bg) !important;
+      }
+      .progress-bar {
+        background-color: var(--accent-orange) !important;
+      }
+
+      /* Footer */
+      .admin-footer {
+        background-color: var(--bg-main) !important;
+        color: var(--text-muted) !important;
+        border-top: 1px solid var(--border-color) !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="../adminhmd-v1.0.0/"
+            aria-label="adminHMD dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSan</span>
+              <span class="brand-subtitle"
+                >Aplikasi Efektifitas Mahasantri</span
+              >
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link active" href="Dashboard-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="profile-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a class="nav-link" href="leabord&shop - santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-bar-chart-line" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Leaderboard & Shop</span>
+          </a>
+          <a class="nav-link" href="achievement.html">
+            <span class="nav-icon"
+              ><i class="bi bi-award" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Achievement</span>
+          </a>
+          <a class="nav-link" href="html/forms.html">
+            <span class="nav-icon"
+              ><i class="bi bi-ui-checks-grid" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Formulir</span>
+          </a>
+          <a class="nav-link" href="html/components.html">
+            <span class="nav-icon"
+              ><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Komponen</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">System running smoothly</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Switch color theme"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifications
+                  </div>
+                  <a class="dropdown-item" href="users.html">
+                    <span class="notification-title">New user registered</span>
+                    <span class="notification-time">4 minutes ago</span>
+                  </a>
+                  <a class="dropdown-item" href="charts.html">
+                    <span class="notification-title"
+                      >Revenue target reached</span
+                    >
+                    <span class="notification-time">32 minutes ago</span>
+                  </a>
+                  <a class="dropdown-item" href="settings.html">
+                    <span class="notification-title"
+                      >Security review completed</span
+                    >
+                    <span class="notification-time">1 hour ago</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-img avatar-sm"
+                    src="../assets/images/avatar/avatar.jpg"
+                    alt="Nama santri"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Nama santri</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="profile-santri.html"
+                      >Profile</a
+                    >
+                  </li>
+
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="login.html">Keluar</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-speedometer2" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Dashboard santri</h1>
+                  <p class="text-muted mb-0">
+                    Assalamualaikum, Farrel. Berikut ringkasan aktivitasmu hari
+                    ini.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="row g-3 mt-1" aria-label="Dashboard metrics">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Total Point</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-currency-dollar" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">0 pts</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Peringkat</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-bag-check" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">#0</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Misi Selesai</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-people" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">0</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Streak</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-life-preserver" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">0</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="row g-3 mt-1">
+              <div class="col-12 col-xl-8">
+                <section class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-table" aria-hidden="true"></i
+                        ><span class="fw-bold">Misi yang tersedia</span>
+                      </h2>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table
+                      class="table align-middle mb-0"
+                      id="ordersTable"
+                      data-searchable-table
+                    >
+                      <tbody>
+                        <tr>
+                          <td>
+                            <div class="table-media">
+                              <img
+                                class="product-thumb"
+                                src="../assets/images/ecommerce/product-1.jpg"
+                                alt="Wireless Headset"
+                              /><span class="fw-bold">Mandi Subuh</span>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge text-bg-success"
+                              >Point tinggi</span
+                            >
+                          </td>
+                          <td>03.00 - 04.00</td>
+                          <td class="text-end">
+                            <button
+                              class="btn btn-outline-light btn-sm"
+                              type="button"
+                            >
+                              Input
+                            </button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="table-media">
+                              <img
+                                class="product-thumb"
+                                src="../assets/images/ecommerce/product-2.jpg"
+                                alt="Smart Watch"
+                              /><span class="fw-bold">Mandi Pagi</span>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge text-bg-info">Point Sedang</span>
+                          </td>
+                          <td>06.00 - 07.00</td>
+                          <td class="text-end">
+                            <button
+                              class="btn btn-outline-light btn-sm"
+                              type="button"
+                            >
+                              Input
+                            </button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="table-media">
+                              <img
+                                class="product-thumb"
+                                src="../assets/images/ecommerce/product-3.jpg"
+                                alt="Desk Lamp"
+                              /><span class="fw-bold">Mandi Pagi</span>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge text-bg-warning"
+                              >Point Biasa</span
+                            >
+                          </td>
+                          <td>07.00 - 08.00</td>
+                          <td class="text-end">
+                            <button
+                              class="btn btn-outline-light btn-sm"
+                              type="button"
+                            >
+                              Input
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+
+              <div class="col-12 col-xl-4">
+                <div class="panel h-100">
+                  <h2 class="h5 mb-3 section-title">
+                    <i class="bi bi-reception-4" aria-hidden="true"></i
+                    ><span class="fw-bold">Progress Mingguan</span>
+                  </h2>
+                  <p>Target 10 Misi</p>
+                  <div class="progress mb-2">
+                    <div
+                      class="progress-bar progress-58"
+                      role="progressbar"
+                      style="width: 60%"
+                      aria-valuenow="60"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      60%
+                    </div>
+                  </div>
+                  <span class="fw-bold">6 dari 10</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <div class="container-fluid px-3 px-lg-4">
+            <span
+              >Copyright 2026 Eksant. <br />
+              Developed by
+              <a
+                target="_blank"
+                class="fw-bold text-success"
+                href="https://github.com/HasanMahmudDev"
+                >Eksant Community</a
+              >
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="project.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sessionData = localStorage.getItem("ekSant_session");
+    
+    if (sessionData) {
+      const user = JSON.parse(sessionData);
+      const namaSantri = user.name || "Mahasantri";
+
+      const greetingEl = document.querySelector(".dashboard-content .text-muted.mb-0");
+      if (greetingEl && user.role === "user") {
+        greetingEl.textContent = `Assalamualaikum, ${namaSantri}. Berikut ringkasan aktivitasmu hari ini.`;
+      }
+
+      const profileNames = document.querySelectorAll(".profile-name");
+      profileNames.forEach(function(el) {
+        el.textContent = namaSantri;
+      });
+
+      const avatarImgs = document.querySelectorAll(".avatar-img");
+      avatarImgs.forEach(function(img) {
+        img.alt = namaSantri;
+      });
+    }
+  });
+</script>
+  </body>
+</html>

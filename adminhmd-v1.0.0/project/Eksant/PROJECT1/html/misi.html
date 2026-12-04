@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="adminHMD professional admin dashboard template">
+    <title>EkSant | Misi</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 12 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E%3C/svg%3E">
+    
+
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../vendors/bootstrap.icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style2.css">
+
+
+</head>
+
+<body>
+    <div class="admin-shell">
+        <div class="sidebar-backdrop" data-sidebar-close></div>
+
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+
+            <div class="sidebar-header">
+                <a class="brand-mark" href="../../PROJECT2_FINAL/PROJECT2/html/dashboard.html" aria-label="adminHMD dashboard">
+                    <span class="brand-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-title">EKSANT</span>
+                        <span class="brand-subtitle">Aplikasi Efektivitas Mahasantri</span>
+                    </span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="../../PROJECT2_FINAL/PROJECT2/html/dashboard.html">
+                    <span class="nav-icon"><i class="bi bi-house-door" aria-hidden="true"></i></span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a aria-current="page" class="nav-link active" href="misi.html" aria-current="page">
+                    <span class="nav-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+                    <span class="nav-text">Misi Saya</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <span class="nav-icon"><i aria-hidden="true" class="bi bi-people"></i></span>
+                    <span class="nav-text">Data Mahasantri</span>
+                </a>
+                <a class="nav-link" href="../../PROJECT2_FINAL/PROJECT2/html/leabord&shop.html">
+                    <span class="nav-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+                    <span class="nav-text">Leaderboard &amp; Shop</span>
+                </a>
+                <a class="nav-link" href="#">
+                    <span class="nav-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+                    <span class="nav-text">Riwayat Pencapaian</span>
+                </a>
+                <a class="nav-link" href="../../PROJECT2_FINAL/PROJECT2/html/achievement.html">
+                    <span class="nav-icon"><i aria-hidden="true" class="bi bi-award"></i></span>
+                    <span class="nav-text">Achievement</span>
+                </a>
+                <a class="nav-link" href="../../PROJECT2_FINAL/PROJECT2/html/profile.html">
+                    <span class="nav-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+                    <span class="nav-text">Profil</span>
+                </a>
+            </nav>
+
+
+
+            <div class="sidebar-footer">
+                <span class="live-dot"></span>
+                <span class="sidebar-footer-text">System running smoothly</span>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <nav class="navbar admin-navbar navbar-expand">
+                <div class="container-fluid px-3 px-lg-4">
+                    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar"
+                        aria-expanded="true" aria-label="Toggle sidebar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+
+
+                    <div class="navbar-actions ms-auto">
+                        <button class="icon-button theme-toggle" type="button" data-theme-toggle
+                            aria-label="Switch color theme" title="Switch color theme">
+                            <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown">
+                            <button class="icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                aria-label="Notifications">
+                                <span class="notification-dot"></span>
+                                <i class="bi bi-bell" aria-hidden="true"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end notification-menu">
+                                <div class="dropdown-header fw-bold text-body">Notifications</div>
+                                <a class="dropdown-item" href="#">
+                                    <span class="notification-title">New user registered</span>
+                                    <span class="notification-time">4 minutes ago</span>
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <span class="notification-title">Revenue target reached</span>
+                                    <span class="notification-time">32 minutes ago</span>
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <span class="notification-title">Security review completed</span>
+                                    <span class="notification-time">1 hour ago</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <img class="avatar-img avatar-sm" src="../images/avatar/gta.jpg" alt="Admin Hasan">
+                                <span class="profile-name d-none d-sm-inline">Admin</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="../../PROJECT2_FINAL/PROJECT2/html/profile.html">Profile</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="../../Landingpage%20-%20Login/landingpage.html" data-logout>Keluar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <div class="container-fluid px-3 px-lg-4 py-4">
+
+                    <div class="page-heading">
+                        <div class="page-heading-copy">
+                            <span class="page-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+                            <div>
+                                <h1 class="h3 mb-1">Misi Harian</h1>
+                                <p class="page-subtitle mb-0">Pilih aktivitas sesuai jadwal dan selesaikan sebelum waktu
+                                    berakhir.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="mission-active mb-4" aria-label="Misi aktif saat ini">
+                        <div class="mission-active-info">
+                            <span class="mission-active-icon"><i class="bi bi-stopwatch" aria-hidden="true"></i></span>
+                            <div>
+                                <div class="mission-active-label">
+                                    <span class="live-dot" id="liveDot"></span>
+                                    <span id="bannerLabel">Misi aktif hari ini</span>
+                                </div>
+                                <div class="mission-active-title" id="bannerTitle">Memuat misi…</div>
+                            </div>
+                        </div>
+                        <div class="mission-timer">
+                            <div class="mission-timer-label" id="timerLabel">Sisa waktu</div>
+                            <div class="mission-timer-value" id="countdown">--:--:--</div>
+                        </div>
+                        <div class="mission-progress" role="progressbar" aria-label="Waktu berjalan">
+                            <div class="mission-progress-bar" id="timeBar"></div>
+
+                        </div>
+                    </section>
+
+                    <div class="row g-4" id="daftarKartuMisi">
+                    </div>
+
+                    <p class="mission-note mt-4 mb-0">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        Catatan: waktu dan kuota divalidasi oleh server agar tidak dapat dimanipulasi dari perangkat.
+                    </p>
+                </div>
+            </main>
+
+            <footer class="admin-footer">
+                <div class="container-fluid px-3 px-lg-4">
+                    <span>
+                        <a class="brand-mark" href="../../PROJECT2_FINAL/PROJECT2/html/dashboard.html" aria-label="adminHMD dashboard">
+                            <span class="brand-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+                            <span class="brand-copy">
+                                <span class="brand-title">EKSANT</span>
+                            </span>
+                        </a>
+                    </span>
+                    <span><span>&copy; <span data-year>2026</span> EkSant. Made with BEM <a target="_blank" class="fw-bold text-success" href="https://petik.or.id/">PeTIK</a>
+                    
+                </span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalLapor" tabindex="-1" aria-labelledby="modalLaporJudul" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLaporJudul">Kirim laporan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-3">Misi: <strong id="laporNamaMisi">-</strong></p>
+
+                    <div class="mb-3">
+                        <label for="laporCatatan" class="form-label">Catatan singkat</label>
+                        <textarea class="form-control" id="laporCatatan" rows="3" maxlength="200"
+                            placeholder="Contoh: Mandi di kamar mandi (lt.2), saksi :"></textarea>
+                        <div class="form-text">Minimal 10 karakter. Catatan ini dibaca admin saat verifikasi.</div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="laporSetuju">
+                        <label class="form-check-label" for="laporSetuju">
+                            Saya menyatakan sudah menyelesaikan misi ini dengan jujur.
+                        </label>
+                    </div>
+
+                    <div class="text-danger small" id="laporError" hidden></div>
+                    <div class="form-text mt-2">Poin diberikan setelah laporan diterima admin.</div>
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-mission btn-mission-cancel"
+                        data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-mission btn-mission-active" id="laporKirim">
+                        <i class="bi bi-send-fill" aria-hidden="true"></i> Kirim
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/misi.js"></script>
+    <!-- <script src="../js/contoh.js"></script> -->
+
+
+</body>
+
+</html>

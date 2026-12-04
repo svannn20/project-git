@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EkSan - Aplikasi Efektifitas Mahasantri"
+    />
+    <title>Leaderboard & Shop | EkSan</title>
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="../assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <style>
+      /* =========================================================
+       PENGATURAN TEMA UNGU & OREN (DARK & LIGHT OTOMATIK)
+    ========================================================= */
+
+      /* 1. TEMA DARK (DEFAULT) */
+      :root,
+      [data-theme="dark"],
+      body.dark-mode {
+        --bg-main: #290044;
+        --bg-sidebar: #1f0033;
+        --bg-navbar: #3b0060;
+        --bg-card: #3e3e75;
+
+        --text-primary: #ffffff;
+        --text-secondary: #d1b3ff;
+
+        --accent-orange: #c65a00;
+        --border-color: rgba(255, 255, 255, 0.1);
+
+        --input-bg: #292951;
+        --input-border: rgba(255, 255, 255, 0.2);
+      }
+
+      /* 2. TEMA LIGHT (LATAR & KAD PUTIH BERSIH) */
+      [data-theme="light"],
+      body.light-theme,
+      .light-mode {
+        --bg-main: #ffffff; /* Latar utama putih */
+        --bg-sidebar: #1f0033; /* Sidebar kekal ungu gelap elegan */
+        --bg-navbar: #ffffff; /* Navbar putih bersih */
+        --bg-card: #ffffff; /* Kad & Panel putih */
+
+        --text-primary: #1f0033; /* Teks utama gelap */
+        --text-secondary: #6b4c82; /* Teks sekunder */
+
+        --accent-orange: #e66000; /* Oren terang */
+        --border-color: rgba(31, 0, 51, 0.12);
+
+        --input-bg: #f8f3fc;
+        --input-border: #d1b3ff;
+      }
+
+      /* BACKGROUND UTAMA */
+      body,
+      .admin-shell,
+      .admin-main,
+      .dashboard-content {
+        background-color: var(--bg-main) !important;
+        color: var(--text-primary) !important;
+        transition: all 0.3s ease;
+      }
+
+      /* SIDEBAR */
+      .admin-sidebar {
+        background-color: var(--bg-sidebar) !important;
+        color: #ffffff !important;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-header {
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .brand-title,
+      .brand-subtitle {
+        color: #ffffff !important;
+      }
+
+      .sidebar-nav .nav-link {
+        color: #d1b3ff !important;
+      }
+
+      .sidebar-nav .nav-link:hover,
+      .sidebar-nav .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+      }
+
+      .sidebar-nav .nav-icon {
+        color: #b8a0df;
+      }
+
+      .sidebar-footer {
+        color: #d1b3ff;
+      }
+
+      /* NAVBAR */
+      .admin-navbar {
+        background-color: var(--bg-navbar) !important;
+        border-bottom: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .admin-navbar .profile-name,
+      .admin-navbar .icon-button {
+        color: var(--text-primary) !important;
+      }
+
+      .sidebar-toggle,
+      .icon-button,
+      .profile-button {
+        background-color: transparent;
+        border: 1px solid var(--border-color) !important;
+        color: var(--text-primary) !important;
+      }
+
+      /* PAGE HEADING */
+      .page-heading h1,
+      .page-heading h2,
+      .section-title {
+        color: var(--text-primary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-secondary) !important;
+      }
+
+      /* PANEL & CARD */
+      .panel {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 9px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .panel h2,
+      .panel h3,
+      .panel p,
+      .panel span {
+        color: var(--text-primary) !important;
+      }
+
+      .panel-header {
+        border-bottom-color: var(--border-color);
+      }
+
+      /* KUSTOM SCROLLBAR DI DALAM CARD */
+      .scrollable-card-body {
+        max-height: 280px; /* Batasi tinggi area konten */
+        overflow-y: auto;  /* Munculkan scroll bar vertikal jika isi melebihi batas */
+        padding-right: 5px;
+      }
+
+      /* Desain tampilan scrollbar agar senada */
+      .scrollable-card-body::-webkit-scrollbar {
+        width: 6px;
+      }
+      .scrollable-card-body::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+      }
+      .scrollable-card-body::-webkit-scrollbar-thumb {
+        background: var(--accent-orange);
+        border-radius: 10px;
+      }
+
+      /* FORM INPUT */
+      .form-control,
+      .search-input {
+        background-color: var(--input-bg) !important;
+        border: 1px solid var(--input-border) !important;
+        color: var(--text-primary) !important;
+      }
+
+      .form-control::placeholder {
+        color: var(--text-secondary) !important;
+      }
+
+      /* FOOTER */
+      .admin-footer {
+        background-color: var(--bg-main) !important;
+        color: var(--text-secondary) !important;
+        border-top: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .admin-footer a {
+        color: #19c99a !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-santri.html"
+            aria-label="EkSan dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSan</span>
+              <span class="brand-subtitle"
+                >Aplikasi Efektifitas Mahasantri</span
+              >
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="Dashboard-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="profile-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a
+            class="nav-link active"
+            href="leabord&point - santri.html"
+            aria-current="page"
+          >
+            <span class="nav-icon"
+              ><i class="bi bi-bar-chart-line" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Leaderboard & Shop</span>
+          </a>
+          <a class="nav-link" href="achievement.html">
+            <span class="nav-icon"
+              ><i class="bi bi-table" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Pencapaian</span>
+          </a>
+          <a class="nav-link" href="html/forms.html">
+            <span class="nav-icon"
+              ><i class="bi bi-ui-checks-grid" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Formulir</span>
+          </a>
+          <a class="nav-link" href="html/components.html">
+            <span class="nav-icon"
+              ><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Komponen</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">Sistem berjalan lancar</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+              <input
+                class="form-control search-input"
+                type="search"
+                placeholder="Cari data mahasantri..."
+                aria-label="Search"
+              />
+            </form>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Ganti tema warna"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifikasi
+                  </div>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-sm"
+                    src="../assets/images/avatar/avatar.jpg"
+                    alt="Admin Hasan"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Admin Hasan</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="profile-santri.html"
+                      >Profil</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="loginproject.html">Keluar</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-bar-chart-line" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Leaderboard & Shop</h1>
+                  <p class="text-muted mb-0">
+                   Apresiasi untuk konsistensi dan usaha setiap mahasantri.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="row g-3 mt-1">
+              <!-- KARTU 1: LEADERBOARD -->
+              <div class="col-12 col-xl-6">
+                <div class="panel h-100">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-bar-chart-line" aria-hidden="true"></i
+                        ><span class="fw-bold">Peringkat minggu ini</span>
+                      </h2>
+                    </div>
+                  </div>
+                  <!-- Bungkus dengan class scrollable-card-body -->
+                  <div class="scrollable-card-body legend-list mt-4">
+                    <div>
+                      <span class="fw-bold">1.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                    <div>
+                      <span class="fw-bold">2.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                    <div>
+                      <span class="fw-bold">3.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                    <div>
+                      <span class="fw-bold">4.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                    <div>
+                      <span class="fw-bold">5.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                    <div>
+                      <span class="fw-bold">6.</span>nama mahasantri<strong>0 pts</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KARTU 2: REWARD SHOP -->
+              <div class="col-12 col-xl-6">
+                <div class="panel h-100">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-pie-chart" aria-hidden="true"></i
+                        ><span class="fw-bold">Reward Shop</span>
+                      </h2>
+                      <p class="text-muted mb-0">Silahkan tukarkan point.</p>
+                    </div>
+                  </div>
+                  <!-- Bungkus dengan class scrollable-card-body -->
+                  <div class="scrollable-card-body legend-list mt-4">
+                    <div>
+                      <span class="metric-icon"
+                        ><i class="bi bi-life-preserver" aria-hidden="true"></i
+                      ></span>
+                      <h5 class="fw-bold">Penukaran 1</h5>
+                      <strong
+                        ><button
+                          class="btn btn-outline-light btn-sm"
+                          type="button"
+                        >
+                          Input
+                        </button></strong
+                      >
+                    </div>
+                    <div>
+                      <span class="metric-icon"
+                        ><i class="bi bi-life-preserver" aria-hidden="true"></i
+                      ></span>
+                      <h5 class="fw-bold">Penukaran 2</h5>
+                      <strong
+                        ><button
+                          class="btn btn-outline-light btn-sm"
+                          type="button"
+                        >
+                          Input
+                        </button></strong
+                      >
+                    </div>
+                    <div>
+                      <span class="metric-icon"
+                        ><i class="bi bi-life-preserver" aria-hidden="true"></i
+                      ></span>
+                      <h5 class="fw-bold">Penukaran 3</h5>
+                      <strong
+                        ><button
+                          class="btn btn-outline-light btn-sm"
+                          type="button"
+                        >
+                          Input
+                        </button></strong
+                      >
+                    </div>
+                    <div>
+                      <span class="metric-icon"
+                        ><i class="bi bi-life-preserver" aria-hidden="true"></i
+                      ></span>
+                      <h5 class="fw-bold">Penukaran 4</h5>
+                      <strong
+                        ><button
+                          class="btn btn-outline-light btn-sm"
+                          type="button"
+                        >
+                          Input
+                        </button></strong
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <div class="container-fluid px-3 px-lg-4">
+            <span
+              >Copyright 2026 EkSan. <br />
+              Dikembangkan oleh
+              <a
+                target="_blank"
+                class="fw-bold text-success"
+                href="https://github.com/HasanMahmudDev"
+                >EkSan Community</a
+              ></span
+            >
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="project.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+- ini adalah prktikum penerapan konsep module ES MODULE dengan kombimasi file html
+- OPREK MANDIRI
+= Bagaimana penggunaan alias pada saat import
+= Bagaimana penggunaan export default 

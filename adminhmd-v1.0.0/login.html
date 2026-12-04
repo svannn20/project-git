@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman login EkSant">
+    <title>EkSant | Login</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 12 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --ek-purple-dark: #290044;
+            --ek-purple-light: #d1b3ff;
+            --ek-purple-muted: #3E3E75;
+            --ek-orange: #B45309;
+            --ek-orange-hover: #92400E;
+
+            --ek-white: #ffffff;
+            --ek-background: #F3EBFC;
+            --ek-text: #30243d;
+            --ek-muted: #81758d;
+            --ek-border: #e8dff1;
+        }
+
+        body.auth-body {
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0;
+            padding: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(135deg,
+                    #F3EBFC 0%,
+                    #FFFFFF 40%,
+                    #F3EBFC 100%);
+
+            font-family: var(--bs-body-font-family), sans-serif;
+        }
+
+        .auth-body .auth-page {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .auth-body .auth-card {
+            display: grid;
+            grid-template-columns: 46% 54%;
+
+            width: 100%;
+            min-height: 660px;
+
+            margin: 0;
+            padding: 0;
+
+            overflow: hidden;
+
+            border: none;
+            border-radius: 24px;
+
+            background: var(--ek-white);
+
+            box-shadow: 0 20px 60px rgba(41, 0, 68, 0.12);
+        }
+
+        .auth-body .auth-intro-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 100%;
+            padding: 65px 60px;
+            overflow: hidden;
+            background: linear-gradient(145deg,
+                    var(--ek-purple-dark),
+                    var(--ek-purple-muted));
+            color: var(--ek-white);
+        }
+
+        .auth-body .auth-intro-panel::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            right: -130px;
+            bottom: -100px;
+            border: 1px solid rgba(209, 179, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .auth-body .auth-intro-panel::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -80px;
+            bottom: -50px;
+            border: 1px solid rgba(209, 179, 255, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .auth-body .auth-brand {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: fit-content;
+            color: var(--ek-white);
+            text-decoration: none;
+        }
+
+        .auth-body .auth-brand:hover {
+            color: var(--ek-white);
+        }
+
+        .auth-body .auth-brand .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(209, 179, 255, 0.17);
+            color: var(--ek-purple-light);
+            font-size: 20px;
+        }
+
+        .auth-body .auth-brand-name strong {
+            display: block;
+            color: var(--ek-white);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-body .auth-intro-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 420px;
+            margin-top: 105px;
+        }
+
+        .auth-body .auth-intro-copy h2 {
+            margin: 0 0 25px;
+            color: var(--ek-white);
+            font-size: clamp(30px, 3.2vw, 42px);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .auth-body .auth-intro-copy p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .auth-body .auth-intro-copy h2::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 5px;
+            margin-top: 25px;
+            border-radius: 10px;
+            background: var(--ek-orange);
+        }
+
+        .auth-body .auth-form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            padding: 65px clamp(35px, 6vw, 85px);
+            background: var(--ek-white);
+        }
+
+        .auth-body .auth-form-inner {
+            width: 100%;
+            max-width: 440px;
+            margin: auto;
+        }
+
+        .auth-body .auth-form-heading {
+            margin-bottom: 48px;
+        }
+
+        .auth-body .auth-form-heading h1 {
+            margin: 0 0 12px;
+            color: var(--ek-purple-dark);
+            font-size: clamp(28px, 3vw, 35px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.3;
+        }
+
+        .auth-body .auth-form-heading p {
+            margin: 0;
+            color: var(--ek-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .auth-body .auth-field {
+            margin-bottom: 32px;
+        }
+
+        .auth-body .auth-password-field {
+            margin-bottom: 0;
+        }
+
+        .auth-body .auth-field .form-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--ek-purple-dark);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .auth-body .auth-field .form-control {
+            width: 100%;
+            min-height: 58px;
+            padding: 14px 18px;
+            border: 1px solid var(--ek-border);
+            border-radius: 12px;
+            background: #faf8fd;
+            color: var(--ek-purple-dark);
+            font-size: 15px;
+            box-shadow: none;
+            transition: all 0.25s ease;
+        }
+
+        .auth-body .auth-field .form-control::placeholder {
+            color: #a79caf;
+            opacity: 1;
+        }
+
+        .auth-body .auth-field .form-control:focus {
+            border-color: var(--ek-purple-muted);
+            background: var(--ek-white);
+            box-shadow: 0 0 0 4px rgba(62, 62, 117, 0.10);
+        }
+
+        .auth-body .auth-submit-button {
+            width: 100%;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 45px;
+            border: none;
+            border-radius: 12px;
+            background: var(--ek-orange);
+            color: var(--ek-white);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 7px 18px rgba(180, 83, 9, 0.18);
+            transition: all 0.25s ease;
+        }
+
+        .auth-body .auth-submit-button:hover {
+            background: var(--ek-orange-hover);
+            color: var(--ek-white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(180, 83, 9, 0.25);
+        }
+
+        .auth-body .auth-submit-button:active {
+            transform: translateY(0);
+        }
+
+        .auth-body .auth-theme-toggle {
+            position: fixed;
+            top: 22px;
+            right: 25px;
+            z-index: 1000;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(41, 0, 68, 0.1);
+            border-radius: 50%;
+            background: var(--ek-white);
+            color: var(--ek-purple-dark);
+            box-shadow: 0 4px 15px rgba(41, 0, 68, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .auth-body .auth-theme-toggle:hover {
+            background: var(--ek-purple-dark);
+            color: var(--ek-white);
+        }
+
+        [data-bs-theme="dark"] body.auth-body { background: #171321; }
+        [data-bs-theme="dark"] .auth-body .auth-card { background: #21192c; }
+        [data-bs-theme="dark"] .auth-body .auth-form-panel { background: #21192c; }
+        [data-bs-theme="dark"] .auth-body .auth-form-heading h1,
+        [data-bs-theme="dark"] .auth-body .auth-field .form-label { color: var(--ek-purple-light); }
+        [data-bs-theme="dark"] .auth-body .auth-form-heading p { color: #b9a9c8; }
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control {
+            border-color: #49395a;
+            background: #2c2238;
+            color: var(--ek-white);
+        }
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control::placeholder { color: #a99ab5; }
+        [data-bs-theme="dark"] .auth-body .auth-theme-toggle {
+            background: #30223d;
+            color: var(--ek-purple-light);
+            border-color: #49395a;
+        }
+
+        @media (max-width: 991.98px) {
+            body.auth-body { padding: 25px; }
+            .auth-body .auth-card { grid-template-columns: 43% 57%; min-height: 610px; }
+            .auth-body .auth-intro-panel { padding: 50px 35px; }
+            .auth-body .auth-intro-copy { margin-top: 85px; }
+            .auth-body .auth-intro-copy h2 { font-size: 30px; }
+            .auth-body .auth-form-panel { padding: 50px 35px; }
+        }
+
+        @media (max-width: 767.98px) {
+            body.auth-body { min-height: 100vh; min-height: 100svh; padding: 18px; align-items: center; }
+            .auth-body .auth-card { grid-template-columns: 1fr; min-height: auto; border-radius: 20px; }
+            .auth-body .auth-intro-panel { min-height: 260px; padding: 35px 30px; }
+            .auth-body .auth-brand .brand-icon { width: 38px; height: 38px; font-size: 17px; }
+            .auth-body .auth-brand-name strong { font-size: 21px; }
+            .auth-body .auth-intro-copy { margin-top: 35px; }
+            .auth-body .auth-intro-copy h2 { margin-bottom: 18px; font-size: 30px; }
+            .auth-body .auth-intro-copy h2::after { margin-top: 18px; }
+            .auth-body .auth-intro-copy p { font-size: 14px; line-height: 1.7; }
+            .auth-body .auth-form-panel { padding: 40px 30px; }
+            .auth-body .auth-form-heading { margin-bottom: 35px; }
+            .auth-body .auth-form-heading h1 { font-size: 27px; }
+            .auth-body .auth-field { margin-bottom: 25px; }
+            .auth-body .auth-submit-button { margin-top: 35px; }
+            .auth-body .auth-theme-toggle { top: 12px; right: 12px; width: 36px; height: 36px; }
+        }
+
+        @media (max-width: 380px) {
+            body.auth-body { padding: 12px; }
+            .auth-body .auth-intro-panel, .auth-body .auth-form-panel { padding-right: 23px; padding-left: 23px; }
+            .auth-body .auth-intro-copy h2 { font-size: 26px; }
+            .auth-body .auth-form-heading h1 { font-size: 24px; }
+        }
+        
+        .auth-body .auth-field .form-control {
+            background-color: #faf8fd !important;
+            border: 1px solid var(--ek-border) !important;
+            color: var(--ek-purple-dark) !important;
+            box-shadow: none !important;
+            outline: none !important;
+            background-image: none !important;
+        }
+
+        .auth-body .auth-field .form-control:focus,
+        .auth-body .auth-field .form-control:focus-visible {
+            background-color: #ffffff !important;
+            border-color: var(--ek-purple-muted) !important;
+            color: var(--ek-purple-dark) !important;
+            box-shadow: 0 0 0 3px rgba(209, 179, 255, 0.25) !important;
+            outline: none !important;
+        }
+
+        .auth-body .auth-field .form-control:-webkit-autofill,
+        .auth-body .auth-field .form-control:-webkit-autofill:hover,
+        .auth-body .auth-field .form-control:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--ek-purple-dark) !important;
+            -webkit-box-shadow: 0 0 0 1000px #faf8fd inset !important;
+            box-shadow: 0 0 0 1000px #faf8fd inset !important;
+            caret-color: var(--ek-purple-dark) !important;
+        }
+
+        .auth-body .auth-field .form-control.is-valid,
+        .auth-body .auth-field .form-control.is-valid:focus {
+            border-color: var(--ek-border) !important;
+            background-image: none !important;
+        }
+
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control {
+            background-color: #2c2238 !important;
+            border-color: #49395a !important;
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control:focus,
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control:focus-visible {
+            background-color: #30253d !important;
+            border-color: var(--ek-purple-light) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(209, 179, 255, 0.18) !important;
+        }
+
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control:-webkit-autofill,
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control:-webkit-autofill:hover,
+        [data-bs-theme="dark"] .auth-body .auth-field .form-control:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff !important;
+            -webkit-box-shadow: 0 0 0 1000px #2c2238 inset !important;
+            box-shadow: 0 0 0 1000px #2c2238 inset !important;
+            caret-color: #ffffff !important;
+        }
+
+        /* --- TOMBOL KEMBALI KE LANDING PAGE --- */
+        .auth-body .auth-back-button {
+            position: fixed;
+            top: 22px;
+            left: 25px;
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 18px;
+            border: 1px solid rgba(41, 0, 68, 0.1);
+            border-radius: 30px;
+            background: var(--ek-white);
+            color: var(--ek-purple-dark);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(41, 0, 68, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .auth-body .auth-back-button:hover {
+            background: var(--ek-purple-dark);
+            color: var(--ek-white);
+            transform: translateX(-4px);
+        }
+
+        [data-bs-theme="dark"] .auth-body .auth-back-button {
+            background: #30223d;
+            color: var(--ek-purple-light);
+            border-color: #49395a;
+        }
+
+        [data-bs-theme="dark"] .auth-body .auth-back-button:hover {
+            background: var(--ek-purple-light);
+            color: #30223d;
+        }
+
+        @media (max-width: 767.98px) {
+            .auth-body .auth-back-button {
+                top: 12px;
+                left: 12px;
+                height: 36px;
+                padding: 0 14px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+    
+    <a href="landingpage.html" class="auth-back-button" aria-label="Kembali ke Beranda">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Kembali
+    </a>
+
+    <!-- TOMBOL PERGANTIAN TEMA -->
+    <button class="icon-button theme-toggle auth-theme-toggle" type="button" data-theme-toggle
+        aria-label="Switch color theme" title="Switch color theme">
+        <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+    </button>
+
+    <!-- ANIMATE ON SCROLL -->
+    <div data-aos="fade-up" data-aos-duration="1500">
+        <main class="auth-page">
+
+            <section class="auth-card" aria-label="Login EkSant">
+                <div class="auth-intro-panel">
+                    <a class="auth-brand" href="landingpage.html">
+                        <span class="brand-icon">
+                            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+                        </span>
+                        <span class="auth-brand-name">
+                            <strong>EkSant</strong>
+                        </span>
+                    </a>
+
+                    <div class="auth-intro-copy">
+                        <h2>
+                            Mulai dari<br>
+                            kebiasaan yang<br>
+                            baik.
+                        </h2>
+                        <p>
+                            Ruang digital untuk mencatat
+                            progres kegiatan mahasantri.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="auth-form-panel">
+                    <div class="auth-form-inner">
+                        <form class="needs-validation" id="LoginForm" novalidate>
+                            
+                            <!-- JUDUL LOGIN -->
+                            <div class="auth-form-heading">
+                                <h1>Selamat datang!</h1>
+                                <p>Masuk untuk melihat misi dan kumpulkan poinmu hari ini.</p>
+                            </div>
+
+                            <!-- INPUT USERNAME / NAMA -->
+                            <div class="auth-field">
+                                <label class="form-label" for="loginEmail">Username</label>
+                                <input class="form-control" id="loginEmail" name="username" type="text"
+                                    placeholder="Masukkan username" autocomplete="username" required>
+                                <div class="invalid-feedback">
+                                    Masukkan username atau pilih nama Anda.
+                                </div>
+                            </div>
+
+                            <div class="auth-field auth-password-field">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label mb-0" for="loginPassword">Password</label>
+                                </div>
+                                <input class="form-control" id="loginPassword" name="password" type="password"
+                                    minlength="6" placeholder="Masukkan password" autocomplete="current-password"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Password harus terdiri dari minimal 6 karakter.
+                                </div>
+                            </div>
+
+                            <!-- TOMBOL LOGIN -->
+                            <button class="btn btn-secondary w-100 auth-submit-button" type="submit">
+                                Masuk
+                                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- JavaScript Login -->
+    <script src="login.js"></script>
+
+</body>
+</html>

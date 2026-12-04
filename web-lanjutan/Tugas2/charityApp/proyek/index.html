@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--  meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>Hello, world!</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .stat-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-size: 1.35rem;
+      }
+      .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .table th {
+        font-size: 0.85rem;
+        color: white;
+        background-color: #14532d;
+      }
+
+      .hero-section {
+        background: linear-gradient(135deg, #14532d 0%, #064e3b 100%);
+        color: white;
+        border-radius: 1rem;
+      }
+      .footer-custom {
+        background-color: #ffffff;
+        border-top: 1px solid rgba(20, 83, 45, 0.1);
+        color: #4a5568;
+        font-size: 0.9rem;
+      }
+
+      .footer-custom a {
+        color: #14532d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-custom a:hover {
+        color: #1e6b3c;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body class="mb-5">
+    <nav
+      class="navbar navbar-expand-lg navbar-dark"
+      style="background-color: #14532d"
+    >
+      <div class="container py-2">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <i class="fa fa-donate me-1"></i>
+          CharityApp
+        </a>
+        <!-- <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="healing.html"
+              >
+                <i class="fa-solid fa-leaf"></i> Healing Corner</a
+              >
+            </li>
+          </ul>
+        </div> -->
+
+        <a href="#" onclick="handleLogout()">
+          <span
+            class="btn btn-md fw-bold text-bg-danger text-white"
+            style="font-size: 0.9rem"
+          >
+            Logout <i class="fa fa-sign-out"></i
+          ></span>
+        </a>
+      </div>
+    </nav>
+    <div class="container my-4 my-lg-5">
+      <div
+        class="card p-4"
+        style="
+          background: linear-gradient(to right, #0c3b1f, #0f6631);
+          border-radius: 15px;
+        "
+      >
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-10">
+              <span class="badge text-bg-light text-success">
+                Selamat Hari Santri Nasional
+              </span>
+              <h3 class="text-white fw-bold mt-3 mb-1">
+                Berbagi Kebaikan, Tebarkan Kebermanfaatan
+              </h3>
+              <p class="text-white">
+                Catat donasi, kelola penyaluran bantuan, dan pantau kontribusi
+                sosial santri secara transparan
+              </p>
+            </div>
+            <div class="col-md-2">
+              <i
+                class="fa-solid text-white text-right fa-5x fa-hands-holding-child"
+                style="margin-top: 10%; margin-left: 35%"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-5">
+        <h5 class="fw-bold mb-3">Ringkasan Transaksi</h5>
+        <div class="col-md-3">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-secondary small mb-1">Total Donasi</p>
+                  <h3 class="h5 fw-bold mb-0" id="total">Rp0</h3>
+                </div>
+
+                <div class="stat-icon bg-primary-subtle text-primary">
+                  <i class="fa-solid fa-wallet"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-secondary small mb-1">Total Penyaluran</p>
+                  <h3 class="h5 fw-bold mb-0" id="totalPenyaluran">Rp0</h3>
+                </div>
+
+                <div class="stat-icon bg-success-subtle text-success">
+                  <i class="fa-solid fa-square-arrow-up-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-secondary small mb-1">Saldo Tersedia</p>
+                  <h3 class="h5 fw-bold mb-0" id="saldo">Rp0</h3>
+                </div>
+
+                <div class="stat-icon bg-danger-subtle text-danger">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p class="text-secondary small mb-1">Total Transaksi</p>
+                  <h3 class="h5 fw-bold mb-0" id="jumlahTransaksi">0</h3>
+                </div>
+
+                <div class="stat-icon bg-warning-subtle text-warning">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-5">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-1">Catat Transaksi</h5>
+              <small class="text-secondary"
+                >Tambahkan donasi masuk atau penyaluran bantuan
+              </small>
+              <hr />
+              <form id="formTransaksi" class="mt-4">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="jenis" class="form-label">
+                        Jenis Transaksi
+                      </label>
+
+                      <select id="jenis" class="form-select"></select>
+                      <small id="errorJenis" class="text-danger"></small>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="kategori" class="form-label">
+                        Kategori
+                      </label>
+
+                      <select id="kategori" class="form-select"></select>
+                      <small id="errorKategori" class="text-danger"></small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="nama" class="form-label">
+                    Nama Donatur / Penerima
+                  </label>
+
+                  <input
+                    type="text"
+                    id="nama"
+                    class="form-control"
+                    maxlength="100"
+                  />
+                  <small id="errorNama" class="text-danger"></small>
+                </div>
+
+                <div class="mb-3">
+                  <label for="jumlah" class="form-label">
+                    Nominal (Rupiah)
+                  </label>
+
+                  <input
+                    type="number"
+                    id="jumlah"
+                    class="form-control"
+                    min="1"
+                    step="1"
+                  />
+                  <small id="errorJumlah" class="text-danger"></small>
+                </div>
+
+                <div class="mb-3">
+                  <label for="tanggal" class="form-label">
+                    Tanggal Transaksi
+                  </label>
+
+                  <input type="date" id="tanggal" class="form-control" />
+                  <small id="errorTanggal" class="text-danger"></small>
+                </div>
+
+                <div class="mb-4">
+                  <label for="keterangan" class="form-label">
+                    Keterangan
+                  </label>
+
+                  <textarea
+                    id="keterangan"
+                    class="form-control"
+                    rows="3"
+                    maxlength="300"
+                  ></textarea>
+                  <small id="errorKeterangan" class="text-danger"></small>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-success fw-bold w-100"
+                  id="submitButton"
+                  style="background-color: #14532d; font-size: 0.9rem"
+                >
+                  <i class="bi bi-save me-2"></i>
+                  Simpan Transaksi
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="card" style="border-radius: 15px">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-1">Riwayat Transaksi</h5>
+              <small class="text-secondary">
+                Seluruh donasi dan penyaluran bantuan
+              </small>
+              <hr />
+              <div class="d-flex justify-content-end">
+                <div class="input-group" style="width: 250px">
+                  <span class="input-group-text bg-grey border-end-0">
+                    <i class="fa fa-search text-secondary"></i>
+                  </span>
+
+                  <input
+                    type="text"
+                    class="form-control border-start-0"
+                    placeholder="Cari data..."
+                    id="cariData"
+                  />
+                </div>
+              </div>
+              <div class="table-responsive mt-4">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th style="width: 2%">#</th>
+                      <th style="width: 13%">Tanggal</th>
+                      <th style="width: 20%">Nama</th>
+                      <th style="width: 15%">Kategori</th>
+                      <th style="width: 18%">Nominal</th>
+                      <th style="width: 15%"></th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="tabelTransaksi"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Struktur Modal Bootstrap -->
+        <div
+          class="modal fade"
+          id="modalDetail"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title fw-bold" style="font-size: 1.2rem">
+                  Detail Transaksi
+                </h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body p-4">
+                <div
+                  class="list-group list-group-flush shadow-sm rounded border"
+                >
+                  <div
+                    class="list-group-item d-flex justify-content-between align-items-center py-3"
+                  >
+                    <span class="text-muted fw-semibold"> Tanggal</span>
+                    <span id="detailTanggal" class="fw-bold text-dark"></span>
+                  </div>
+
+                  <div
+                    class="list-group-item d-flex justify-content-between align-items-center py-3"
+                  >
+                    <span class="text-muted fw-semibold">Jenis Transaksi</span>
+                    <span
+                      id="detailJenis"
+                      class="badge bg-secondary px-3 py-2"
+                    ></span>
+                  </div>
+
+                  <div
+                    class="list-group-item d-flex justify-content-between align-items-center py-3"
+                  >
+                    <span class="text-muted fw-semibold"> Nama</span>
+                    <span id="detailNama" class="fw-bold text-dark"></span>
+                  </div>
+
+                  <div
+                    class="list-group-item d-flex justify-content-between align-items-center py-3"
+                  >
+                    <span class="text-muted fw-semibold"> Kategori</span>
+                    <span
+                      id="detailKategori"
+                      class="badge bg-info text-dark px-3 py-2"
+                    ></span>
+                  </div>
+
+                  <div
+                    class="list-group-item d-flex justify-content-between align-items-center py-3 bg-light"
+                  >
+                    <span class="text-muted fw-semibold"> Nominal</span>
+                    <span
+                      id="detailJumlah"
+                      class="fw-bold text-success fs-5"
+                    ></span>
+                  </div>
+
+                  <div class="list-group-item py-3">
+                    <span class="text-muted fw-semibold d-block mb-1">
+                      Keterangan</span
+                    >
+                    <p
+                      id="detailKeterangan"
+                      class="mb-0 text-secondary bg-white rounded small"
+                    ></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="footer-custom py-5 mt-5">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <!-- Kolom Brand & Tagline -->
+            <div class="col-md-6 text-center text-md-start">
+              <h5 class="fw-bold mb-1" style="color: #14532d">
+                <i class="fa fa-donate me-2"></i>CharityApp
+              </h5>
+              <p class="text-muted small mb-0">
+                Platform manajemen pengelolaan dana bantuan terpercaya dan
+                transparan.
+              </p>
+            </div>
+
+            <!-- Kolom Tautan / Navigasi Cepat -->
+            <div class="col-md-6 text-center text-md-end">
+              <p class="text-muted small mb-0">&copy; 2026 CharityApp System</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+      integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM3</title>
+  </head>
+  <body>
+    <div style="max-width: 400px; margin: 50px auto; font-family: sans-serif">
+      <h2>Aplikasi To Do List</h2>
+      <input
+        type="text"
+        id="inputTugas"
+        placeholder="Tulis tugas baru..."
+        style="padding: 8px; width: 70%"
+      />
+      <button id="btnTambahTugas" style="padding: 8px">Tambah</button>
+
+      <ul id="listTugas">
+        <!-- nnti tugas nya mengisi disini -->
+      </ul>
+
+      <script>
+        const inputTugas = document.getElementById("inputTugas");
+        const btnTambahTugas = document.getElementById("btnTambahTugas");
+        const listTugas = document.getElementById("listTugas");
+
+        // kasih eventhandling kalo tombol "tambah" di pencet
+        btnTambahTugas.addEventListener("click", () => {
+          let teksTugas = inputTugas.value.trim();
+
+          if (teksTugas === "") {
+            alert("Tolong masukan nama tugas terlebih dahulu!");
+          }
+
+          itemBaru.addEventListener("click", () => {
+            itemBaru.remove();
+          });
+
+          listTugas.appendChild(itemBaru);
+
+          inputTugas.value = "";
+        });
+      </script>
+    </div>
+  </body>
+</html>

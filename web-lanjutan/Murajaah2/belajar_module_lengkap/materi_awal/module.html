@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module, CommonJs, dan </title>
+</head>
+<body>
+    <!-- untuk mencari file modulenya -->
+    <script type="module" src="module.js"></script>
+    <!-- ini untuk menggunakan file modulenya yg telah di export -->
+    <script type="module">
+        // import { nama, usia } from '/module.js';
+        // console.log(nama);
+        // console.log(usia);
+        import {data, KEY_STATE} from './module.js';
+        import { dataUser, keterangan } from "./latihan.js";
+
+      console.log(dataUser);
+      console.log(dataUser[0].nama);
+      console.log(keterangan);
+        console.log(data);
+        console.log(KEY_STATE);
+    </script>
+</body>
+</html>

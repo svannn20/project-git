@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="adminHMD professional admin dashboard template"
+    />
+    <title>EkSant | Reward</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 12 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="/tamplate/assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="/tamplate/assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="/tamplate/assets/css/style.css" />
+  </head>
+  <style>
+/* BACKGROUND UTAMA */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .admin-shell,
+html[data-theme="dark"] .admin-main,
+html[data-theme="dark"] .dashboard-content {
+    background: #290044 !important;
+    color: #fff !important;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] .admin-shell,
+html[data-theme="light"] .admin-main,
+html[data-theme="light"] .dashboard-content {
+    background: #F3EBFC !important;
+}
+/* SIDEBAR */
+.admin-sidebar {
+    background: #1f0033 !important;
+}
+
+.sidebar-header,
+.sidebar-footer {
+    background: #1f0033 !important;
+}
+
+.sidebar-nav .nav-link {
+    color: #d1b3ff !important;
+}
+
+.sidebar-nav .nav-link.active,
+.sidebar-nav .nav-link:hover {
+    background: #3e3e75;
+    color: #fff;
+}
+
+/* NAVBAR */
+html[data-theme="dark"] .admin-navbar {
+    background: #3B0060 !important;
+    color: #fff !important;
+}
+
+/* CARD STATISTIK */
+html[data-theme="dark"] .metric-card {
+    background: #3e3e75;
+    color: #fff;
+}
+
+/* PANEL */
+html[data-theme="dark"] .panel {
+    background: #3e3e75;
+    color: #fff;
+}
+
+/* JUDUL DAN TEKS */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] .metric-label,
+html[data-theme="dark"] .metric-value,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .panel p,
+html[data-theme="dark"] .panel span {
+    color: #fff;
+}
+
+html[data-theme="dark"] .text-muted {
+    color: #d1b3ff !important;
+}
+
+/* TABEL */
+html[data-theme="dark"] .table {
+    background: transparent;
+    color: #fff;
+    --bs-table-bg: transparent;
+    --bs-table-color: #fff;
+    --bs-table-border-color: rgba(255,255,255,.12);
+}
+
+html[data-theme="dark"] .table td,
+html[data-theme="dark"] .table th {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,.12);
+}
+
+/* PROGRESS */
+html[data-theme="dark"] .progress {
+    background: #26334f;
+}
+
+.progress-bar {
+    background: #c65a00;
+    color: #fff;
+}
+
+/* DROPDOWN */
+html[data-theme="dark"] .dropdown-menu {
+    background: #3e3e75;
+}
+
+html[data-theme="dark"] .dropdown-item {
+    color: #fff;
+}
+
+html[data-theme="dark"] .dropdown-item:hover {
+    background: #290044;
+}
+
+/* FOOTER */
+html[data-theme="dark"] .admin-footer {
+    background: #290044;
+    color: #d1b3ff;
+}
+
+/* TOMBOL */
+html[data-theme="dark"] .icon-button,
+html[data-theme="dark"] .profile-button {
+    background: #1f0033;
+    color: #fff;
+}
+.btn-custom-orange {
+    background-color: #ff6600; /* Ganti dengan kode warna oranye pilihan Anda */
+    color: white; /* Warna teks */
+}
+
+.btn-custom-orange:hover {
+    background-color: #bb4c03; /* Ganti dengan kode warna oranye pilihan Anda */
+    color: white; /* Warna teks */
+}
+/* Memperbaiki tombol profil navbar pada layar kecil */
+@media (max-width: 767.98px) {
+  .admin-navbar .profile-button {
+    width: auto;
+    min-width: 42px;
+    height: 42px;
+    padding: 0.3rem 0.65rem;
+  }
+
+  .admin-navbar .profile-button img {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+
+/* =====================================
+   FOOTER EKSANT
+===================================== */
+
+.admin-footer {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 20px !important;
+  box-sizing: border-box;
+
+  background-color: #1f0033 !important;
+  color: #a78ac4 !important;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Identitas EkSan */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+html[data-theme="light"] .admin-footer {
+      background-color: #ffffff !important;
+      color: #6b4c82 !important;
+      border-top: 1px solid rgba(31, 0, 51, 0.12);
+    }
+
+.footer-brand .brand-icon {
+  width: 30px;
+  height: 30px;
+  min-width: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 17px;
+  border-radius: 5px;
+}
+
+.footer-brand-name {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .footer-brand-name {
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+    }
+/* Tulisan Copyright */
+.footer-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: #a78ac4;
+}
+
+.footer-text span {
+  color: #19c99a;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+  .admin-footer {
+    padding: 8px 12px !important;
+    gap: 8px;
+  }
+
+  .footer-brand {
+    gap: 6px;
+  }
+
+  .footer-brand-name {
+    font-size: 9px;
+  }
+
+  .footer-text {
+    font-size: 8px;
+  }
+}
+/* Menghilangkan jarak luar footer */
+.admin-footer {
+    margin: 0 !important;
+    width: 100%;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Memastikan footer menempel di bagian bawah */
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.dashboard-content {
+    flex: 1;
+}
+</style>
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-admin.html"
+            aria-label="adminHMD dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSant</span>
+              <span class="brand-subtitle">Aplikasi Efektifitas Mahasantri</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="Dashboard-admin.html" aria-current="page">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="Data-mahasantri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a class="nav-link" href="Manajement-misi.html">
+            <span class="nav-icon"
+              ><i class="bi bi-check2-square" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Manajemen Misi</span>
+          </a>
+          <a class="nav-link" href="Daftar-achievement.html" aria-current="page">
+            <span class="nav-icon"
+              ><i class="bi bi-trophy" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Daftar Achievement</span>
+          </a>
+          <a class="nav-link" href="Verifikasi-laporan.html">
+            <span class="nav-icon"
+              ><i class="bi bi-file-text" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Verifikasi Laporan</span>
+          </a>
+          <a class="nav-link active" href="Reward.html">
+            <span class="nav-icon"
+              ><i class="bi bi-award" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Reward</span>
+          </a>
+          <a class="nav-link" href="Riwayat-poin.html">
+            <span class="nav-icon"
+              ><i class="bi bi-coin" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Riwayat Poin</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">System running smoothly</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Switch color theme"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifications
+                  </div>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-sm"
+                    src="/tamplate/assets/images/administor.jpg"
+                    alt="Admin Hasan"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Administor</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="Profile.html">Profile</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="../Eksant/Landingpage%20-%20Login/login.html">Sign out</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-gift" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Manajemen Reward</h1>
+                  <p class="text-muted mb-0">
+                    Kelola hadiah yang bisa ditukarkan oleh mahasantri.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="row g-3 mt-3">
+              <div class="col-12 col-xl-12">
+                <section class="panel">
+                  <div class="panel-header">
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <a class="btn btn-custom-orange btn-sm" href="Tambah-reward.html"
+                    ><i class="fa-solid fa-plus fs-1x" aria-hidden="true"></i> Tambah Reward</a
+                    >
+                    <input
+                      class="form-control form-control-sm table-search"
+                      type="search"
+                      placeholder="Cari reward"
+                      id="cariReward"
+                      aria-label="Cari reward"
+                    />
+                </div>
+                  <div class="table-responsive">
+                    <table
+                      class="table align-middle mb-0 mt-2"
+                      id="ordersTable"
+                      data-searchable-table
+                      >
+                      <thead>
+                        <tr class="text-center">
+                          <th>No</th>
+                          <th>Nama Reward</th>
+                          <th>Deskripsi</th>
+                          <th>Poin</th>
+                          <th>Stok</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tabelReward">
+                      </tbody>
+                    </table>
+                    <div class="text-center p-4" id="emptyReward">
+                      <i class="bi bi-emoji-neutral fs-2"></i>
+                      <br> <span>belum ada reward</span>
+                    </div>
+                  </div>
+                </section>
+              </main>
+
+        <footer class="admin-footer">
+
+          <!-- Identitas EkSan -->
+          <div class="footer-brand">
+            <span class="brand-icon">
+              <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            <span class="footer-brand-name">EKSANT</span>
+          </div>
+
+          <!-- Informasi Footer -->
+          <div class="footer-text">
+            <div>© Copyright 2026 EKSANT.</div>
+            <div>
+              Developed by <span>Efektivitas Santri</span>
+              · Distributed by <span>PeTIK</span>
+            </div>
+          </div>
+
+        </footer>
+      </div>
+    </div>
+
+    <div
+  class="modal fade"
+  id="modalDetailReward"
+  tabindex="-1"
+  aria-labelledby="judulModalReward"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="judulModalReward">
+          Detail Reward
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <h5 id="detailNamaReward"></h5>
+
+        <p id="detailDeskripsiReward"></p>
+
+        <hr />
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Poin</span>
+          <strong id="detailPoinReward"></strong>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Stok</span>
+          <strong id="detailStokReward"></strong>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Kategori</span>
+          <strong id="detailKategoriReward"></strong>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <span>Status</span>
+          <strong id="detailStatusReward"></strong>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="/tamplate/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/tamplate/assets/js/main.js"></script>
+    <script
+      src="https://kit.fontawesome.com/f7e122b0dd.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="Reward.js"></script>
+  </body>
+</html>

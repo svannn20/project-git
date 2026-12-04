@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.1.0/css/all.css"
+      integrity="sha512-tAFZ5lVCh6vdkI7GDFD4zhO6AIqZCi2ZSHoU2FutcANm6tqirtsl7zoA45Yvvxb2HKYfiRLhksYuyxzNo7tHIw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>Hello, world!</title>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-md-2">
+          <img src="chef.png" class="me-0" width="90%" alt="" srcset="" />
+        </div>
+        <div class="col-md-10">
+          <div class="card mt-1" style="margin-left: -3%">
+            <div class="card-body text-white" style="background-color: #7f2602">
+              <span class="badge bg-warning text-dark mb-1 mt-1"
+                >Buka 24 jam</span
+              >
+              <h1 style="font-weight: 900" class="mb-0">Resto Babachan</h1>
+              <p class="mb-2 fw-bold">
+                Menyediakan berbagai makanan khas Nusantara. Terima pesanan
+                (0857 8981 7092)
+              </p>
+              <small style="font-style: italic"
+                >Jl Mandor Basar no.54 RT001/001 Rangkapanjaya Pancoran Mas
+                Depok - 16435</small
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <marquee behavior="scroll" direction="left">
+        🇮🇩 Selamat Datang di <strong>Resto Babachan </strong> — Nikmati sensasi
+        kuliner khas Nusantara dengan cita rasa Autentik! | Promo Spesial:
+        Diskon <strong>20%</strong> untuk Menu Ayam setiap hari Jum'at! |
+        <strong> Babachan </strong>— Rasa yang bikin balik lagi
+      </marquee>
+      <hr class="mt-1" />
+
+      <div id="alertSukses"></div>
+      <div class="card mb-5">
+        <div class="card-body">
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="home-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#daftar"
+                type="button"
+                role="tab"
+                aria-controls="home"
+                aria-selected="true"
+              >
+                <b> <i class="fa fa-rectangle-list"></i> Daftar Menu</b>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="profile-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#pesan"
+                type="button"
+                role="tab"
+                aria-controls="profile"
+                aria-selected="false"
+              >
+                <b> <i class="fa fa-cube"></i> Pemesanan</b>
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <div
+              class="tab-pane fade show active"
+              id="daftar"
+              role="tabpanel"
+              aria-labelledby="home-tab"
+            >
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card mt-1">
+                    <div
+                      class="card-header text-white"
+                      style="background-color: #7f2602"
+                    >
+                      <h6 class="fw-bold mb-0 p-1">
+                        <i class="fa fa-bowl-rice"></i> Makanan
+                      </h6>
+                    </div>
+                    <div class="card-body">
+                      <table class="table table-striped">
+                        <thead>
+                          <tr>
+                            <th class="text-center">No</th>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Menu</th>
+                            <th scope="col">Harga</th>
+                            <th scope="col"></th>
+                          </tr>
+                        </thead>
+                        <tbody id="makanan"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card mt-1">
+                    <div
+                      class="card-header text-white"
+                      style="background-color: #7f2602"
+                    >
+                      <h6 class="fw-bold mb-0 p-1">
+                        <i class="fa fa-glass-martini-alt"></i> Minuman
+                      </h6>
+                    </div>
+                    <div class="card-body">
+                      <table class="table table-striped">
+                        <thead>
+                          <tr>
+                            <th class="text-center">No</th>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Menu</th>
+                            <th scope="col">Harga</th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody id="minuman"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="pesan"
+              role="tabpanel"
+              aria-labelledby="profile-tab"
+            >
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card mt-1">
+                    <div
+                      class="card-header text-white"
+                      style="background-color: #7f2602"
+                    >
+                      <h6 class="fw-bold mb-0 p-1">
+                        <i class="fa fa-note-sticky"></i> Form Pemesanan
+                      </h6>
+                    </div>
+                    <div class="card-body">
+                      <form id="formPemesanan">
+                        <div class="row">
+                          <div class="col-md-10">
+                            <label for="pilihmakan" class="mb-2"
+                              ><strong>Pilih Makanan</strong></label
+                            >
+                            <select
+                              name="pilihmakan"
+                              id="pilihmakan"
+                              class="form-select"
+                            >
+                              <option value="" disabled selected hidden>
+                                Silakan pilih...
+                              </option>
+                            </select>
+                          </div>
+                          <div class="col-md-2">
+                            <label for="jmlmakan" class="mb-2"
+                              ><strong>Jumlah</strong></label
+                            >
+                            <input
+                              type="number"
+                              class="form-control"
+                              name="jmlmakan"
+                              id="jmlmakan"
+                            />
+                          </div>
+                        </div>
+
+                        <div class="row mt-3">
+                          <div class="col-md-10">
+                            <label for="pilihminum" class="mb-2"
+                              ><strong>Pilih Minuman</strong></label
+                            >
+                            <select
+                              name="pilihminum"
+                              id="pilihminum"
+                              class="form-select"
+                            >
+                              <option value="" disabled selected hidden>
+                                Silakan pilih...
+                              </option>
+                            </select>
+                          </div>
+                          <div class="col-md-2">
+                            <label for="jmlminum" class="mb-2"
+                              ><strong>Jumlah</strong></label
+                            >
+                            <input
+                              type="number"
+                              class="form-control"
+                              name="jmlminum"
+                              id="jmlminum"
+                            />
+                          </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                          <button
+                            type="submit"
+                            class="btn bg-primary text-white fw-bold"
+                            id="pesanbtn"
+                          >
+                            Pesan Sekarang
+                            <i class="fa fa-arrow-circle-right"></i>
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mt-1">
+                  <table class="table table-bordered">
+                    <thead
+                      class="text-center text-white"
+                      style="background-color: #7f2602"
+                    >
+                      <th>No</th>
+                      <th>Nama Menu</th>
+                      <th>Jumlah</th>
+                      <th>Total Harga</th>
+                    </thead>
+                    <tbody id="tampilPesanan"></tbody>
+                    <tfoot>
+                      <tr id="trSubtotal" class="d-none">
+                        <td
+                          colspan="3"
+                          style="text-align: right"
+                          class="fw-bold"
+                        >
+                          Subtotal
+                        </td>
+                        <td id="subtotal"></td>
+                      </tr>
+                      <tr id="trDiskon" class="d-none">
+                        <td
+                          colspan="3"
+                          style="text-align: right"
+                          class="fw-bold text-danger"
+                        >
+                          Potongan Harga
+                        </td>
+                        <td id="diskon" class="text-danger"></td>
+                      </tr>
+                      <tr id="styleTotal">
+                        <td
+                          colspan="3"
+                          style="text-align: right"
+                          class="fw-bold"
+                        >
+                          Total Bayar
+                        </td>
+                        <td id="total"></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

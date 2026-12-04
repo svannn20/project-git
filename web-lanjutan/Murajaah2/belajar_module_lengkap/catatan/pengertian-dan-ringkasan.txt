@@ -1,0 +1,86 @@
+PENGERTIAN JAVASCRIPT MODULE
+============================
+
+Module adalah cara untuk membagi kode JavaScript ke beberapa file. Dengan begitu,
+kode bisa lebih rapi dan bagian yang dibutuhkan dapat digunakan dari file lain.
+
+1. ES MODULE (ESM)
+------------------
+ES Module adalah sistem module JavaScript yang menggunakan export untuk mengirimkan
+data atau fungsi dari suatu file, lalu import untuk mengambilnya di file lain.
+
+Contoh:
+- export { nama, umur };
+- import { nama, umur } from './data.js';
+
+NAMED EXPORT
+Named export dipakai ketika aku ingin mengekspor satu atau beberapa nilai dengan
+nama tertentu. Saat import, nama yang dipakai harus sesuai dengan nama yang diekspor,
+kecuali aku menggunakan alias.
+
+DEFAULT EXPORT
+Default export dipakai untuk menandai satu nilai utama yang diekspor dari sebuah
+file. Dalam satu file hanya boleh ada satu default export. Saat import, aku tidak
+perlu memakai kurung kurawal dan nama variabel import boleh aku tentukan sendiri.
+
+Contoh:
+- export default data;
+- import dataUtama from './data.js';
+
+ALIAS
+Alias digunakan untuk mengganti nama nilai ketika di-import. Ini berguna kalau
+aku ingin memakai nama yang lebih cocok di file yang sedang dikerjakan.
+
+Contoh:
+- import { umur as usia } from './data.js';
+
+MENGGABUNGKAN DEFAULT DAN NAMED EXPORT
+Dalam satu file, aku bisa menggunakan satu default export sekaligus beberapa
+named export.
+
+Contoh:
+- export default data;
+- export { KEY_STATE };
+- import data, { KEY_STATE } from './data.js';
+
+ES MODULE DI BROWSER
+Kalau file JavaScript digunakan bersama HTML, tag script perlu memakai type="module".
+
+Contoh:
+<script type="module" src="./app.js"></script>
+
+ES MODULE DI NODE.JS
+Untuk contoh yang memakai ekstensi .mjs, jalankan dengan perintah:
+node app.mjs
+
+2. COMMONJS (CJS)
+-----------------
+CommonJS adalah sistem module yang umum digunakan di Node.js. Cara mengekspor
+menggunakan module.exports, sedangkan cara mengambil module lain menggunakan require().
+
+Contoh mengekspor object:
+module.exports = { nama, umur };
+
+Contoh mengambilnya:
+const data = require('./data.cjs');
+
+Kalau yang diekspor hanya satu fungsi, module.exports juga bisa langsung diisi
+dengan fungsi tersebut.
+
+PERBEDAAN SINGKAT
+-----------------
+ES Module:
+- Mengirim nilai: export / export default
+- Mengambil nilai: import
+- Bisa digunakan di browser dengan script type="module"
+- Di Node.js bisa memakai .mjs atau konfigurasi type: module
+
+CommonJS:
+- Mengirim nilai: module.exports
+- Mengambil nilai: require()
+- Umumnya digunakan di Node.js
+- Ekstensi .cjs secara jelas menandai file CommonJS
+
+Catatan: export default dan module.exports bukan sintaks yang sama. Keduanya
+memiliki tujuan yang mirip, yaitu menyediakan sesuatu agar bisa digunakan file lain,
+tetapi berasal dari sistem module yang berbeda.

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EkSan - Aplikasi Efektifitas Mahasantri"
+    />
+    <title>Profil | EkSan</title>
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <style>
+    /* =========================================================
+       PENGATURAN TEMA UNGU & OREN (DARK & LIGHT OTOMATIK)
+    ========================================================= */
+
+    /* 1. TEMA DARK (DEFAULT) */
+    :root,
+    [data-theme="dark"],
+    body.dark-mode {
+      --bg-main: #290044;
+      --bg-sidebar: #1f0033;
+      --bg-navbar: #3b0060;
+      --bg-card: #3e3e75;
+
+      --text-primary: #ffffff;
+      --text-secondary: #d1b3ff;
+
+      --accent-orange: #c65a00;
+      --border-color: rgba(255, 255, 255, 0.1);
+
+      --input-bg: #292951;
+      --input-border: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 2. TEMA LIGHT (LATAR & KAD PUTIH BERSIH) */
+    [data-theme="light"],
+    body.light-theme,
+    .light-mode {
+      --bg-main: #F3EBFC;          /* Latar utama putih */
+      --bg-sidebar: #1f0033;       /* Sidebar kekal ungu gelap elegan */
+      --bg-navbar: #ffffff;        /* Navbar putih bersih */
+      --bg-card: #ffffff;          /* Kad & Panel putih */
+
+      --text-primary: #1f0033;     /* Teks utama gelap */
+      --text-secondary: #6b4c82;   /* Teks sekunder */
+
+      --accent-orange: #e66000;    /* Oren terang */
+      --border-color: rgba(31, 0, 51, 0.12);
+
+      --input-bg: #f8f3fc;
+      --input-border: #d1b3ff;
+    }
+
+    /* BACKGROUND UTAMA */
+    body,
+    .admin-shell,
+    .admin-main,
+    .dashboard-content {
+      background-color: var(--bg-main) !important;
+      color: var(--text-primary) !important;
+      transition: all 0.3s ease;
+    }
+
+    /* SIDEBAR */
+    .admin-sidebar {
+      background-color: var(--bg-sidebar) !important;
+      color: #ffffff !important;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-header {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-title,
+    .brand-subtitle {
+      color: #ffffff !important;
+    }
+
+    .sidebar-nav .nav-link {
+      color: #d1b3ff !important;
+    }
+
+    .sidebar-nav .nav-link:hover,
+    .sidebar-nav .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      color: #ffffff !important;
+    }
+
+    .sidebar-nav .nav-icon {
+      color: #b8a0df;
+    }
+
+    .sidebar-footer {
+      color: #d1b3ff;
+    }
+
+    /* NAVBAR */
+    .admin-navbar {
+      background-color: var(--bg-navbar) !important;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .admin-navbar .profile-name,
+    .admin-navbar .icon-button {
+      color: var(--text-primary) !important;
+    }
+
+    .sidebar-toggle,
+    .icon-button,
+    .profile-button {
+      background-color: transparent;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* PAGE HEADING */
+    .page-heading h1,
+    .page-heading h2,
+    .section-title {
+      color: var(--text-primary) !important;
+    }
+
+    .text-muted {
+      color: var(--text-secondary) !important;
+    }
+
+    /* PANEL & PROFILE CARD */
+    .panel,
+    .profile-card {
+      background-color: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .panel h2,
+    .panel h3,
+    .panel p,
+    .panel span,
+    .profile-card h2,
+    .profile-card span,
+    .profile-card strong {
+      color: var(--text-primary) !important;
+    }
+
+    .panel-header {
+      border-bottom-color: var(--border-color);
+    }
+
+    /* TOMBOL */
+    .btn-primary {
+      background-color: var(--accent-orange) !important;
+      border-color: var(--accent-orange) !important;
+      color: white !important;
+    }
+
+    .btn-primary:hover {
+      background-color: #a84900 !important;
+      border-color: #a84900 !important;
+    }
+
+    /* DROPDOWN */
+    .dropdown-menu {
+      background-color: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+
+    .dropdown-item {
+      color: var(--text-primary) !important;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--bg-navbar) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .dropdown-header {
+      color: var(--text-primary) !important;
+    }
+
+    /* FORM INPUT */
+    .form-label {
+      color: var(--text-primary) !important;
+    }
+
+    .form-control,
+    .form-select {
+      background-color: var(--input-bg) !important;
+      border: 1px solid var(--input-border) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background-color: var(--input-bg) !important;
+      border-color: var(--accent-orange) !important;
+      color: var(--text-primary) !important;
+      box-shadow: 0 0 0 0.2rem rgba(230, 96, 0, 0.2) !important;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-secondary) !important;
+    }
+
+    /* FOOTER */
+    .admin-footer {
+      background-color: var(--bg-main) !important;
+      color: var(--text-secondary) !important;
+      border-top: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .admin-footer a {
+      color: #19c99a !important;
+    }
+
+    /* SCROLLBAR */
+    .admin-sidebar,
+    .admin-main {
+      scrollbar-color: #77709b #1f0033;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .metric-card,
+      .panel {
+        border-radius: 8px;
+      }
+    }
+  </style>
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-santri.html"
+            aria-label="EkSan dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSan</span>
+              <span class="brand-subtitle"
+                >Aplikasi Efektifitas Mahasantri</span
+              >
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="Dashboard-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="data mahasantri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a class="nav-link" href="leabord&shop - santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-bar-chart-line" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Leaderboard & Shop</span>
+          </a>
+          <a class="nav-link" href="leabord&point - santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-table" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Tabel</span>
+          </a>
+          <a class="nav-link" href="html/forms.html">
+            <span class="nav-icon"
+              ><i class="bi bi-ui-checks-grid" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Formulir</span>
+          </a>
+          <a class="nav-link" href="html/components.html">
+            <span class="nav-icon"
+              ><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Komponen</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">Sistem berjalan lancar</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Ganti tema warna"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifikasi
+                  </div>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-sm"
+                    src="assets/images/avatar/Screenshot from 2026-09-19 21-18-22.png"
+                    alt="Admin Hasan"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Admin Hasan</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="loginproject.html">Keluar</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-person-badge" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Profil</h1>
+                  <p class="text-muted mb-0">
+                    Kelola detail pribadi, bio, dan preferensi kontak Anda.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="row g-3 mt-1">
+              <div class="col-12 col-xl-4">
+                <div class="panel h-100 text-center profile-card p-3">
+                  <div class="profile-cover mb-3">
+                    <img
+                      src="assets/images/png/WhatsApp Image 2026-11-04 at 06.36.50.jpeg"
+                      alt="Pratinjau dashboard"
+                      class="img-fluid rounded"
+                    />
+                  </div>
+                  <img
+                    class="avatar-img avatar-xl profile-photo"
+                    src="assets/images/avatar/avatar-1.jpg"
+                    alt="Administor"
+                  />
+                  <h2 class="h5 mt-3 mb-1 fw-bold">Mahasantri</h2>
+                  <p class="text-muted mb-3 fw-bold">Mahasantri Poin</p>
+                  <div class="d-flex justify-content-center gap-2 mb-4">
+                    <span class="badge px-3 py-2" style="background-color: #c65a00;">Mahasantri</span>
+                  </div>
+                  <div class="info-list text-start border-top pt-3">
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                      <span>Email</span><strong>Mahasantri@example.com</strong>
+                    </div>
+                    <div class="text-center py-2 border-bottom">
+                      <strong class="text-center">Pesantren Teknologi Informasi dan Komunikasi (PeTIK)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                      <span>Zona Waktu</span><strong>Asia/Jakarta</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-xl-8">
+                <form class="panel needs-validation p-4" novalidate>
+                  <div class="panel-header mb-3">
+                    <div>
+                      <h2 class="h5 mb-1 section-title">
+                        <i class="bi bi-person-gear" aria-hidden="true"></i
+                        ><span> Pengaturan Profil</span>
+                      </h2>
+                      <p class="text-muted mb-0 pb-5">Ubah detail profil Anda.</p>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="profileName">Nama</label>
+                      <input
+                        class="form-control"
+                        id="profileName"
+                        type="text"
+                        placeholder="Masukkan nama baru Anda"
+                        required
+                      />
+                      <div class="invalid-feedback">Nama perlu diisi.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="profileEmail">Email</label>
+                      <input
+                        class="form-control"
+                        id="profileEmail"
+                        type="email"
+                        placeholder="Masukkan email baru Anda"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Masukkan email yang valid.
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="profileBio">Bio</label>
+                      <textarea
+                        class="form-control"
+                        id="profileBio"
+                        rows="5"
+                        placeholder="Masukkan bio baru Anda"
+                        required
+                      ></textarea>
+                      <div class="invalid-feedback">Bio perlu diisi.</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-end mt-4">
+                    <button class="btn btn-primary" type="submit">
+                      <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                      Simpan Profil
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <div class="container-fluid px-3 px-lg-4">
+            <span
+              >Copyright 2026 EkSan. <br />
+              Dikembangkan oleh
+              <a
+                target="_blank"
+                class="fw-bold text-success"
+                href="https://github.com/HasanMahmudDev"
+                >EkSan Community</a
+              >
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="project.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sessionData = localStorage.getItem("ekSant_session");
+        
+        if (sessionData) {
+          const user = JSON.parse(sessionData);
+          const namaSantri = user.name || "Mahasantri";
+
+          // 1. Mengubah teks sapaan jika ada
+          const greetingEl = document.querySelector(".dashboard-content .text-muted.mb-0");
+          if (greetingEl && user.role === "user") {
+            greetingEl.textContent = `Assalamualaikum, ${namaSantri}. Kelola detail pribadi, bio, dan preferensi kontak Anda.`;
+          }
+
+          // 2. Mengubah semua elemen teks yang menampilkan nama profile di navbar
+          const profileNames = document.querySelectorAll(".profile-name");
+          profileNames.forEach(function(el) {
+            el.textContent = namaSantri;
+          });
+
+          // 3. Mengubah nama besar di kartu profil sebelah kiri
+          const cardProfileNameEl = document.querySelector(".profile-card h2.h5");
+          if (cardProfileNameEl) {
+            cardProfileNameEl.textContent = namaSantri;
+          }
+
+          // 4. Mengisi otomatis nilai pada input form pengaturan profil
+          const inputProfileName = document.getElementById("profileName");
+          if (inputProfileName) {
+            inputProfileName.value = namaSantri;
+          }
+
+          // 5. Mengisi email default berdasarkan nama jika diperlukan
+          const inputProfileEmail = document.getElementById("profileEmail");
+          if (inputProfileEmail && !inputProfileEmail.value) {
+            const emailFormatted = namaSantri.toLowerCase().replace(/\s+/g, '') + "@example.com";
+            inputProfileEmail.value = emailFormatted;
+            
+            // Perbarui juga tampilan email di info list sebelah kiri
+            const emailInfoEl = document.querySelector(".info-list strong");
+            if (emailInfoEl) {
+              emailInfoEl.textContent = emailFormatted;
+            }
+          }
+
+          // 6. Menyesuaikan atribut alt pada avatar
+          const avatarImgs = document.querySelectorAll(".avatar-img");
+          avatarImgs.forEach(function(img) {
+            img.alt = namaSantri;
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+</html>

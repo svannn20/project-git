@@ -1,0 +1,4 @@
+-ini adalah praktikum penerapan module ES MODULE dengan kombinasi file html
+-oprek mandiri
+= bagaimana penggunaan alias pada saat import
+= bagaimana penggunaan export default

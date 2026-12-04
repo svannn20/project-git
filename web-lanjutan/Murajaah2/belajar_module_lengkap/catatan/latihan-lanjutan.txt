@@ -1,0 +1,31 @@
+LATIHAN MANDIRI
+===============
+
+Latihan 1 - Default Export
+1. Buat file mahasiswa.mjs.
+2. Buat variabel nama berisi "Dani".
+3. Buat variabel jurusan berisi "Web Development".
+4. Ekspor nama sebagai default export.
+5. Ekspor jurusan sebagai named export.
+6. Ambil keduanya dari file app.mjs dan tampilkan dengan console.log().
+
+Latihan 2 - CommonJS
+1. Buat array dataMahasiswa berisi tiga object mahasiswa.
+2. Setiap object memiliki id, nama, dan nilai.
+3. Ekspor array menggunakan module.exports.
+4. Ambil datanya menggunakan require().
+5. Tampilkan seluruh data dan nama mahasiswa pertama.
+
+Latihan 3 - Fungsi Pencarian
+1. Gunakan data mahasiswa dari latihan 2.
+2. Buat fungsi cariMahasiswa(nama).
+3. Gunakan method find() untuk mencari mahasiswa berdasarkan nama.
+4. Ekspor fungsi tersebut.
+5. Panggil fungsi dari file lain dan tampilkan hasilnya.
+
+Latihan 4 - Gabungan
+Buat satu file ES Module yang mengekspor array sebagai default export dan
+sebuah konstanta sebagai named export. Ambil keduanya di file lain.
+
+Coba kerjakan tanpa melihat contoh terlebih dahulu. Kalau sudah selesai, bandingkan
+hasilnya dengan contoh di folder ini.

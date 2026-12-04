@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="formData">
+      <label for="Nama">Nama</label>
+      <input type="text" name="" id="nama" />
+      <label for="">Skor</label>
+      <input type="number" name="" id="skor" />
+      <button type="submit">Simpan</button>
+    </form>
+
+    <script>
+      // ini ada nama tabel atau key = stkasus
+      // gimana cara menambahkannya
+
+      if (!localStorage.getItem("stkasus")) {
+        localStorage.setItem("stkasus", JSON.stringify([]));
+      }
+
+      const form = document.getElementById("formData");
+      const nama = document.getElementById("nama");
+      const skor = document.getElementById("skor");
+
+      form.addEventListener("submit", (event) => {
+      event.preventDefault();
+        const namaVal = nama.value.trim();
+        const skorVal = skor.value;
+
+        // ubah data key nya menjadi object JS
+        const Objkey = JSON.parse(localStorage.getItem("stkasus"));
+        const dataBaru = {
+          nama: namaVal,
+          skor: skorVal,
+        };
+        Objkey.push(dataBaru);
+        // kirim data ke localstorage
+        localStorage.setItem("stkasus", JSON.stringify(Objkey));
+      });
+
+
+      
+    </script>
+  </body>
+</html>

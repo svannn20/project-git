@@ -1,0 +1,10 @@
+{
+  "folders": [
+	{
+		"path": "."
+	}
+],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "adminhmd-v1.0.0"
+  }
+}

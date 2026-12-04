@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="formLogin"></form>
+
+    <script>
+      const form = document.getElementById("formLogin");
+      const username = document.getElementById("username")
+      const password = document.getElementById("password")
+
+      const akun = [
+        {username: "admin", pass: "admin123"},
+        {username: "manager", pass: "manager123"},
+      ]
+
+    //   tambahkan data akun ke localstorage 
+    localStorage.addEventListener("submit", (e) => {
+        e.preventDefault()
+
+        const userVal = username.value.trim()
+        const passVal = password.value
+
+        const data = JSON.parse(localStorage.getItem("akun"));
+        if (data.userVal !== "admin" || data.passVal !== "admin123") {
+            aleret("Maaf, Username atau Password salah")
+        }
+    })
+    </script>
+  </body>
+</html>

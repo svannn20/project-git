@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+<div style="text-align: center; margin-top: 50px;">
+  <h2>Aplikasi Penghitung (Counter)</h2>
+  <h1 id="nilaiAngka">0</h1>
+  <button id="btnKurang">- Kurang</button>
+  <button id="btnReset">Reset</button>
+  <button id="btnTambah">+ Tambah</button>
+  <script>
+    const nilaiAngka = document.getElementById("nilaiAngka")
+    const btnKurang = document.getElementById("btnKurang")
+    const btnReset = document.getElementById("btnReset")
+    const btnTambah = document.getElementById("btnTambah")
+
+    let count = 0
+    const updateTampilan = () => {
+        nilaiAngka.innerHTML = count;
+    }
+    btnTambah.addEventListener("click", () => {
+      count++;
+      updateTampilan();
+    })
+
+    btnKurang.addEventListener("click", () => {
+      count--
+      updateTampilan();
+    })
+    btnReset.addEventListener("click", () => {
+      count = 0
+      updateTampilan();
+    })
+  </script>
+</div>
+</body>
+</html>

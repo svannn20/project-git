@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EkSant - Aplikasi Efektifitas Mahasantri"
+    />
+    <title>Data Mahasantri | EkSant</title>
+
+    <link href="../css/bootstrap.css" rel="stylesheet" />
+    <link href="../vendors/bootstrap.icons.css" rel="stylesheet" />
+    <link href="../css/style.css" rel="stylesheet" />
+    <link href="../css/style2.css" rel="stylesheet" />
+    
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <!-- SIDEBAR -->
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-santri.html"
+            aria-label="EkSan dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSan</span>
+              <span class="brand-subtitle"
+                >Aplikasi Efektifitas Mahasantri</span
+              >
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+        <a aria-current="page" class="nav-link active" href="dashboard.html">
+          <span class="nav-icon"><i aria-hidden="true" class="bi bi-house-door"></i></span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-link" href="../../../PROJECT1/html/misi.html">
+          <span class="nav-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+          <span class="nav-text">Misi Saya</span>
+        </a>
+        <a class="nav-link" href="#">
+          <span class="nav-icon"><i aria-hidden="true" class="bi bi-people"></i></span>
+          <span class="nav-text">Data Mahasantri</span>
+        </a>
+        <a class="nav-link" href="leabord&shop.html">
+          <span class="nav-icon"><i aria-hidden="true" class="bi bi-trophy"></i></span>
+          <span class="nav-text">Leaderboard &amp; Shop</span>
+        </a>
+        <a class="nav-link" href="Riwayatpencapaian.html">
+          <span class="nav-icon"><i aria-hidden="true" class="bi bi-clock-history"></i></span>
+          <span class="nav-text">Riwayat Pencapaian</span>
+        </a>
+        <a class="nav-link" href="achievement.html">
+          <span class="nav-icon"><i aria-hidden="true" class="bi bi-award"></i></span>
+          <span class="nav-text">Achievement</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <span class="nav-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+          <span class="nav-text">Profil</span>
+        </a>
+      </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">Sistem berjalan lancar</span>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Ganti tema warna"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifikasi
+                  </div>
+                  <a class="dropdown-item" href="#">
+                    <span class="notification-title"
+                      >Data Mahasantri 2026-2027 diperbarui</span
+                    >
+                    <span class="notification-time">Baru saja</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-img avatar-sm"
+                    src="../assets/images/avatar/avatar.jpg"
+                    alt="Mahasantri"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Mahasantri</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="profile-santri.html"
+                      >Profil</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="login.html">Keluar</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-people" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Data Mahasantri PeTIK</h1>
+                  <p class="text-muted mb-0">
+                    Daftar lengkap mahasantri Tahun Akademik 2026–2027
+                    berdasarkan jurusan dan peminatan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- KARTU RINGKASAN PER JURUSAN -->
+            <section class="row g-3 mt-1" aria-label="Statistik Mahasantri">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Total Mahasantri</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-people-fill" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">50 Santri</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">PPL - Web</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-globe" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">20 Santri</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">PPL - Mobile</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-phone" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">15 Santri</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-3">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Sistem & Jaringan</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-hdd-network" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">15 Santri</div>
+                </article>
+              </div>
+            </section>
+
+            <!-- PANEL TABEL DATA MAHASANTRI -->
+            <section class="panel mt-4">
+              <div
+                class="panel-header d-flex flex-wrap justify-content-between align-items-center gap-3"
+              >
+                <div>
+                  <h2 class="h5 mb-1 section-title">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span class="fw-bold">Daftar Mahasantri Aktif</span>
+                  </h2>
+                  <p class="text-muted mb-0" id="jumlahTampilText">
+                    Menampilkan 50 dari 50 mahasantri
+                  </p>
+                </div>
+
+                <!-- FILTER JURUSAN & PENCARIAN -->
+                <div class="d-flex flex-wrap gap-2">
+                  <select
+                    class="form-select form-select-sm"
+                    id="filterJurusan"
+                    aria-label="Filter Jurusan"
+                    style="min-width: 230px"
+                  >
+                    <option value="all">Semua Jurusan & Peminatan (50)</option>
+                    <option value="Pemrograman Web">
+                      PPL - Pemrograman Web (20)
+                    </option>
+                    <option value="Pemrograman Mobile">
+                      PPL - Pemrograman Mobile (15)
+                    </option>
+                    <option value="Pengelolaan Sistem dan Jaringan">
+                      Pengelolaan Sistem & Jaringan (15)
+                    </option>
+                  </select>
+
+                  <input
+                    class="form-control form-control-sm"
+                    id="searchMahasantri"
+                    type="search"
+                    placeholder="Cari nama atau NIM..."
+                    aria-label="Cari nama atau NIM"
+                    style="min-width: 210px"
+                  />
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table align-middle mb-0" id="mahasantriTable">
+                  <thead>
+                    <tr>
+                      <th style="width: 60px">No</th>
+                      <th>NIM</th>
+                      <th>Nama Mahasantri</th>
+                      <th>Jurusan</th>
+                      <th>Peminatan</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mahasantriTableBody">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <div class="container-fluid px-3 px-lg-4">
+            <span>
+              Copyright 2026 EkSan. <br />
+              Developed by
+              <a
+                target="_blank"
+                class="fw-bold text-success"
+                href="https://github.com/HasanMahmudDev"
+                >EkSan Community</a
+              >
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/Datamahasantri.js"></script>
+  </body>
+</html>

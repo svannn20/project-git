@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemesanan</title>
+
+    <!-- SEO Optimization -->
+    <meta
+      name="description"
+      content="Basic Table - Spark Admin Premium Bootstrap 5 Admin Dashboard Template"
+    />
+    <meta name="author" content="Spark Admin Team" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="template/assets/images/favicon.ico"
+    />
+
+    <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/apexcharts/apexcharts.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/flatpickr/flatpickr.min.css"
+    />
+
+    <!-- Main Design System & Custom Stylesheet -->
+    <link rel="stylesheet" href="template/assets/css/main.css" />
+
+    <script
+      src="https://kit.fontawesome.com/8025fba2e2.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <!-- ==========================================
+       START: Sidebar Component
+       Highly polished, dark-green navigation
+       ========================================== -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <!-- Brand Logo / Identity -->
+      <a href="dashboard.html" class="sidebar-brand">
+        <i class="bi bi-asterisk"></i>
+        <span>Babachan</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <div class="flex-grow-1 overflow-y-auto">
+        <!-- Group: Menu -->
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a
+                href="dashboard.html"
+                class="sidebar-menu-link"
+                id="menu-overview"
+                title="Overview"
+              >
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Group: Components -->
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title"></div>
+
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a
+                href="tables-basic.html"
+                class="sidebar-menu-link active"
+                id="menu-basictables"
+                title="Basic Tables"
+              >
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Kelola Transaksi</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ==========================================
+       END: Sidebar Component
+       ========================================== -->
+
+    <!-- ==========================================
+       START: Main Content Area
+       ========================================== -->
+    <div class="main-wrapper">
+      <!-- START: Top Navbar Component -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <!-- Desktop sidebar toggle (visible on large screens only) -->
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+            aria-label="Minimize Sidebar"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+
+          <!-- Mobile sidebar toggle -->
+          <button
+            class="sidebar-toggle-btn me-2"
+            id="sidebar-toggle"
+            aria-label="Toggle Navigation"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <!-- Quick Actions Dropdown -->
+          <div class="dropdown ms-2"></div>
+        </div>
+
+        <div class="navbar-search-wrapper"></div>
+
+        <!-- Navbar Actions -->
+        <div class="navbar-actions">
+          <!-- Profile Dropdown -->
+          <div class="dropdown ms-2">
+            <button
+              class="navbar-profile-btn dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              id="profile-dropdown"
+            >
+              <img
+                src="template/assets/images/user_5.jpg"
+                alt="Profile Image"
+                class="navbar-profile-img"
+              />
+
+              <span class="navbar-profile-name d-none d-md-inline">
+                Administrator
+              </span>
+
+              <i class="bi bi-chevron-down navbar-profile-caret"></i>
+            </button>
+
+            <ul
+              class="dropdown-menu dropdown-menu-end dropdown-menu-profile"
+              aria-labelledby="profile-dropdown"
+            >
+              <li class="dropdown-header">Welcome !</li>
+
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="bi bi-person"></i> My Account
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="bi bi-gear"></i> Settings
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="bi bi-lock"></i> Lock Screen
+                </a>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li>
+                <a class="dropdown-item text-danger" href="login.html">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <!-- END: Top Navbar Component -->
+
+      <!-- START: Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Kelola Transaksi</h1>
+
+          <p class="page-subtitle">
+            Pilih menu makanan,masukkan jumlah,lalu selesaikan transaksi
+          </p>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="#">
+                <i class="fa-solid fa-house-chimney"></i>
+              </a>
+            </li>
+
+            <li class="breadcrumb-item">
+              <a href="#">Transaksi</a>
+            </li>
+
+            <li class="breadcrumb-item">
+              <a href="#">Daftar Pesanan</a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <!-- END: Page Header -->
+
+      <!-- START: Main Content -->
+<div class="row g-4">
+  <div class="col-xl-12 col-lg-8">
+    <div class="row g-4 align-items-stretch">
+      <!-- Card kiri -->
+      <div class="col-lg-8">
+        <div class="card h-100">
+          <div class="card-body">
+            <!-- Nama Pelanggan -->
+            <div class="form-group mb-3">
+              <label for="namaPelanggan" class="form-label fw-bold">Nama Pelanggan</label>
+              <div class="input-group flex-column">
+                <input
+                  type="text"
+                  id="namaPelanggan"
+                  class="form-control-custom w-100"
+                  placeholder=""
+                />
+                <small id="namaError" class="text-danger mt-1"></small>
+              </div>
+            </div>
+
+            <!-- Pilih Makanan & Qty -->
+            <div class="mb-3 mt-2">
+              <div class="row g-2 align-items-start">
+                <div class="col-10">
+                  <label for="pilihMakanan" class="form-label fw-bold">
+                    Pilih Makanan
+                  </label>
+
+                  <select class="form-control-custom w-100" id="pilihMakanan">
+                    <option selected disabled value="">
+                      Silahkan Pilih...
+                    </option>
+                    <option value="Ayam-Goreng-Mentega">
+                      Ayam Goreng Mentega
+                    </option>
+                    <option value="Ayam-Bakar-Taliwang">
+                      Ayam Bakar Taliwang
+                    </option>
+                    <option value="Nasi-Uduk">Nasi Uduk</option>
+                    <option value="Ayam-Geprek-Sambal-Matah">
+                      Ayam Geprek Sambal Matah
+                    </option>
+                    <option value="Sate-Ayam">Sate Ayam</option>
+                  </select>
+                  <small id="makananError" class="text-danger mt-1 d-block"></small>
+                </div>
+
+                <div class="col-2">
+                  <label for="jumlahMakanan" class="form-label fw-bold">Qty</label>
+                  <input
+                    type="number"
+                    class="form-control-custom w-100"
+                    id="jumlahMakanan"
+                    min="1"
+                  />
+                  <small id="jumlahMakananError" class="text-danger mt-1 d-block"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilih Minuman & Qty -->
+            <div class="mb-3">
+              <div class="row g-2 align-items-start">
+                <div class="col-10">
+                  <label for="pilihMinuman" class="form-label fw-bold">
+                    Pilih Minuman
+                  </label>
+
+                  <select class="form-control-custom w-100" id="pilihMinuman">
+                    <option selected disabled value="">
+                      Silahkan Pilih...
+                    </option>
+                    <option value="es-jeruk-peras">Es Jeruk Peras</option>
+                    <option value="es-teh-manis">Es Teh Manis</option>
+                    <option value="air-mineral">Air Mineral</option>
+                  </select>
+                  <small id="minumanError" class="text-danger mt-1 d-block"></small>
+                </div>
+
+                <div class="col-2">
+                  <label for="jumlahMinuman" class="form-label fw-bold">Qty</label>
+                  <input
+                    type="number"
+                    class="form-control-custom w-100"
+                    id="jumlahMinuman"
+                    min="1"
+                  />
+                  <small id="jumlahMinumanError" class="text-danger mt-1 d-block"></small>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn w-100 text-white mt-3"
+              id="pesanSekarang"
+              style="background-color: #295e00"
+            >
+              <i class="fa-solid fa-plus"></i>
+              Tambah Pesanan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card kanan -->
+      <div class="col-lg-4">
+        <div class="card h-100">
+          <div class="card-header">
+            <h2 class="card-title">Detail Pesanan</h2>
+          </div>
+
+          <div class="card-body">
+            <div id="daftarPesanan">
+              <div class="text-center text-secondary">
+                <i class="fa-solid fa-inbox fa-2x p-4"></i>
+                <p>Belum ada pesanan</p>
+              </div>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+              <h4>Total:</h4>
+              <h4 id="totalPesanan" class="text-success d-none">Rp 0</h4>
+            </div>
+
+            <button
+              type="button"
+              class="btn w-100 mt-3"
+              id="prosesPembayaran"
+              style="border-radius: 10px; background-color: rgb(180, 239, 3)"
+            >
+              <i class="bi bi-wallet-fill"></i>
+              <strong>Proses Pembayaran</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END: Main Content -->
+
+      <!-- START: Footer Component -->
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="bi bi-asterisk"></i> Babachan
+          </span>
+
+          <span class="footer-separator">|</span>
+
+          <span class="footer-copy">
+            &copy; 2026 Made with <i class="fa-solid fa-face-smile"></i>
+          </span>
+        </div>
+      </footer>
+      <!-- END: Footer Component -->
+    </div>
+    <!-- ==========================================
+       END: Main Content Area
+       ========================================== -->
+
+    <!-- Local Third-Party Libraries Script dependencies -->
+    <script src="template/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="template/assets/libs/apexcharts/apexcharts.min.js"></script>
+    <script src="template/assets/libs/flatpickr/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Local dashboard interactions controller -->
+    <script src="template/assets/js/dashboard.js"></script>
+    <script src="pemesanan.js"></script>
+  </body>
+</html>

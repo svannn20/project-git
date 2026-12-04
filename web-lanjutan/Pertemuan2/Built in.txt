@@ -1,0 +1,28 @@
+
+Built-in
+
+isNAN()
+alert()
+confirm()
+prompt()
+console.log()
+
+function declaration 
+function namaFungsi(p1, p2) {
+}
+
+function Expretion 
+const namaFungsi = function (p1, p2) {
+}
+
+arrow function 
+const namafungsi = (p1, p2) => {
+}
+
+*kalo tanpa return bisa bisa menghasilkan undefined
+tapi kadang kala ada fungsi yang tdak membutuhkan return, yaitu ada sebuah data tanpa ada yang harus di return
+
+Tanamkan mindset diawal, jangan pernah menghafal kode tapi paham pada saat apa kode itu akan digunakan 
+
+
+

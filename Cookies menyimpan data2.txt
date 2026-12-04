@@ -1,0 +1,8 @@
+Cookies: menyimpan data2 ke LS 
+- durasi exp nya tergantung programernya
+
+Session: ada keterhubungan dengan User 
+- durasi kalau logout atau close tab
+
+
+

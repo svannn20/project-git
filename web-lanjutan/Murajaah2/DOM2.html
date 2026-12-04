@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM2</title>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 50px">
+        <h2>Random Color Generator</h2>
+        <button id="btnGantiwarna" style="padding: 10px 20px; font-size: 16px;">Ganti Warna background</button>
+    </div>
+    <script>
+        const btnGantiwarna = document.getElementById ("btnGantiWarna");
+
+        // arrow function untuk menghasilkan kode warna HEX acak
+        const warnaAcak = () => {
+            const huruf = "0123456789ABCDEF"
+            let warna = "#"
+            for (let i = 0; i < 6; i++) {
+                warna += huruf [Math.floor(Math.random()* 16)]
+            }
+            // mengembalikan string kode warna 
+            return warna; 
+        }
+
+        // event Handeling saat tombol dipencet 
+        btnGantiwarna,addEventListener("click", () => {
+            // panggil function pembuat warna
+            let warnaBaru = warnaAcak() 
+            document.body.style.backgroundColor = warnaBaru
+        })
+    </script>
+</body>
+</html>

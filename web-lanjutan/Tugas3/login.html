@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Babachan</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Login Screen - Spark Admin Premium Bootstrap 5 Admin Dashboard Template">
+    <meta name="author" content="Spark Admin Team">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="template/assets/images/favicon.ico">
+    
+    <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+    <link rel="stylesheet" href="template/assets/libs/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="template/assets/libs/bootstrap-icons/bootstrap-icons.css">
+    
+    <!-- Main Design System & Custom Stylesheet -->
+    <link rel="stylesheet" href="template/assets/css/main.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         START: Authentication Container & Login Card
+         ========================================== -->
+    <div class="login-wrapper">
+        <!-- Glowing background shapes for modern visual appearance -->
+        <div class="login-bg-shape login-bg-shape-1"></div>
+        <div class="login-bg-shape login-bg-shape-2"></div>
+        
+        <!-- Main centered login card -->
+        <div class="login-card">
+            
+            <!-- Brand Identity -->
+            <a href="index.html" class="login-brand text-decoration-none">
+                <i class="bi bi-asterisk"></i>
+                <span>Babachan</span>
+            </a>
+            
+            <p class="login-subtitle">Silahkan login untuk mengakses dashboard</p>
+            
+            <!-- Login Form -->
+            <form action="index.html" method="GET" id="loginForm" class="needs-validation" novalidate>
+                
+                <!-- Username Input Group -->
+                <div class="login-form-group">
+                    <label for="name" class="login-form-label">Username</label>
+                    <div class="login-input-group">
+                        <input type="text" id="Username" class="login-input" placeholder="">
+                    </div>
+                    <small class="text-danger" id="usernameError"></small>
+                </div>
+                
+                <!-- Password Input Group -->
+                <div class="login-form-group">
+                    <label for="password" class="login-form-label">Password</label>
+                    <div class="login-input-group">
+                        <input type="password" id="password" class="login-input login-input-password" placeholder="••••••••" >
+                        <button type="button" class="password-toggle-btn" id="toggle-password" aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <small class="text-danger" id="passwordError"></small>
+                </div>
+                
+               
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn-login" id="btn-submit">
+                    <span>Masuk ke Dashboard</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+                
+            </form>
+            
+           
+            
+          
+    </div>
+    <!-- END: Authentication Container -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Local Bootstrap bundle -->
+    <script src="template/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Authentication interactions script -->
+    <script src="template/assets/js/auth.js"></script>
+    <script src="Login.js"></script>
+</body>
+</html>

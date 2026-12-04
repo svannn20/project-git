@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="adminHMD professional admin dashboard template"
+    />
+    <title>EkSant | Data Mahasantri</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 12 9 5 9-5'/%3E%3Cpath d='m3 17 9 5 9-5'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="/tamplate/assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="/tamplate/assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="/tamplate/assets/css/style.css" />
+  </head>
+  <style>
+    /* =========================================================
+       PENGATURAN TEMA UNGU & OREN (DARK & LIGHT OTOMATIK)
+    ========================================================= */
+
+    /* 1. TEMA DARK (DEFAULT) */
+    :root,
+    [data-theme="dark"],
+    body.dark-mode {
+      --bg-main: #290044;
+      --bg-sidebar: #1f0033;
+      --bg-navbar: #3b0060;
+      --bg-card: #3e3e75;
+
+      --text-primary: #ffffff;
+      --text-secondary: #d1b3ff;
+
+      --accent-orange: #c65a00;
+      --border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* 2. TEMA LIGHT (LATAR & KAD PUTIH BERSIH) */
+    [data-theme="light"],
+    body.light-theme,
+    .light-mode {
+      --bg-main: #f3ebfc; /* Latar utama putih */
+      --bg-sidebar: #1f0033; /* Sidebar kekal ungu gelap elegan */
+      --bg-navbar: #f3ebfc; /* Navbar putih bersih */
+      --bg-card: #ffffff; /* Kad & Panel putih */
+
+      --text-primary: #1f0033; /* Teks utama gelap */
+      --text-secondary: #6b4c82; /* Teks sekunder */
+
+      --accent-orange: #e66000; /* Oren terang */
+      --border-color: rgba(31, 0, 51, 0.12);
+    }
+
+    /* BACKGROUND UTAMA */
+    body,
+    .admin-shell,
+    .admin-main,
+    .dashboard-content {
+      background-color: var(--bg-main) !important;
+      color: var(--text-primary) !important;
+      transition: all 0.3s ease;
+    }
+
+    /* SIDEBAR */
+    .admin-sidebar {
+      background: #1f0033 !important;
+    }
+
+    .sidebar-header,
+    .sidebar-footer {
+      background: #1f0033 !important;
+    }
+
+    .sidebar-nav .nav-link {
+      color: #d1b3ff !important;
+    }
+
+    .sidebar-nav .nav-link.active,
+    .sidebar-nav .nav-link:hover {
+      background: #3e3e75;
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    .admin-navbar {
+      background-color: var(--bg-navbar) !important;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .admin-navbar .profile-name,
+    .admin-navbar .icon-button {
+      color: var(--text-primary) !important;
+    }
+
+    .sidebar-toggle,
+    .icon-button,
+    .profile-button {
+      background-color: transparent;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* PAGE HEADING */
+    .page-heading h1,
+    .page-heading h2,
+    .section-title {
+      color: var(--text-primary) !important;
+    }
+
+    .text-muted {
+      color: var(--text-secondary) !important;
+    }
+
+    /* PANEL & KAD */
+    .panel {
+      background-color: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .panel h2,
+    .panel h3,
+    .panel p,
+    .panel span {
+      color: var(--text-primary) !important;
+    }
+
+    .panel-header {
+      border-bottom-color: var(--border-color);
+    }
+
+    /* TABEL */
+    .table {
+      color: var(--text-primary) !important;
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--text-primary);
+      --bs-table-border-color: var(--border-color);
+    }
+
+    .table thead th {
+      color: var(--text-primary) !important;
+      background-color: transparent !important;
+      border-color: var(--border-color) !important;
+    }
+
+    .table tbody td {
+      color: var(--text-primary) !important;
+      background-color: transparent !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* TOMBOL */
+    .btn-primary {
+      background-color: var(--accent-orange) !important;
+      border-color: var(--accent-orange) !important;
+      color: white !important;
+    }
+
+    .btn-primary:hover {
+      background-color: #a84900 !important;
+      border-color: #a84900 !important;
+    }
+
+    /* DROPDOWN */
+    .dropdown-menu {
+      background-color: var(--bg-card) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+
+    .dropdown-item {
+      color: var(--text-primary) !important;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--bg-navbar) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .dropdown-header {
+      color: var(--text-primary) !important;
+    }
+
+    /* FORM INPUT */
+    .form-control,
+    .form-select {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background-color: var(--bg-main);
+      border-color: var(--accent-orange);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 0.2rem rgba(230, 96, 0, 0.2);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-secondary);
+    }
+
+    /* FOOTER */
+    .admin-footer {
+      background-color: var(--bg-main) !important;
+      color: var(--text-secondary) !important;
+      border-top: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .admin-footer a {
+      color: #19c99a !important;
+    }
+
+    /* SCROLLBAR */
+    .admin-sidebar,
+    .admin-main {
+      scrollbar-color: #77709b #1f0033;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .metric-card,
+      .panel {
+        border-radius: 8px;
+      }
+    }
+    /* Memperbaiki tombol profil navbar pada layar kecil */
+    @media (max-width: 767.98px) {
+      .admin-navbar .profile-button {
+        width: auto;
+        min-width: 42px;
+        height: 42px;
+        padding: 0.3rem 0.65rem;
+      }
+
+      .admin-navbar .profile-button img {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+    }
+
+    /* =====================================
+   FOOTER EKSANT
+===================================== */
+
+    .admin-footer {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+
+      width: 100%;
+      min-height: 48px;
+      padding: 6px 20px !important;
+      box-sizing: border-box;
+
+      background-color: #1f0033 !important;
+      color: #a78ac4 !important;
+
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    html[data-theme="light"] .admin-footer {
+      background-color: #ffffff !important;
+      color: #6b4c82 !important;
+      border-top: 1px solid rgba(31, 0, 51, 0.12);
+    }
+    /* Identitas EkSan */
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .footer-brand .brand-icon {
+      width: 30px;
+      height: 30px;
+      min-width: 26px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 17px;
+      border-radius: 5px;
+    }
+
+    .footer-brand-name {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    html[data-theme="light"] .footer-brand-name {
+      color: #000000;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Tulisan Copyright */
+    .footer-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.5;
+
+      color: #a78ac4;
+    }
+
+    .footer-text span {
+      color: #19c99a;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 576px) {
+      .admin-footer {
+        padding: 8px 12px !important;
+        gap: 8px;
+      }
+
+      .footer-brand {
+        gap: 6px;
+      }
+
+      .footer-brand-name {
+        font-size: 9px;
+      }
+
+      .footer-text {
+        font-size: 8px;
+      }
+    }
+    /* Menghilangkan jarak luar footer */
+    .admin-footer {
+      margin: 0 !important;
+      width: 100%;
+      border-radius: 0 !important;
+      box-sizing: border-box;
+    }
+
+    /* Memastikan footer menempel di bagian bawah */
+    .admin-main {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .dashboard-content {
+      flex: 1;
+    }
+  </style>
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-admin.html"
+            aria-label="adminHMD dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-mortarboard-fill"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">EkSant</span>
+              <span class="brand-subtitle"
+                >Aplikasi Efektifitas Mahasantri</span
+              >
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="Dashboard-admin.html" aria-current="page">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link active" href="Data-mahasantri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a class="nav-link" href="Manajement-misi.html">
+            <span class="nav-icon"
+              ><i class="bi bi-check2-square" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Manajement Misi</span>
+          </a>
+          <a
+            class="nav-link"
+            href="Daftar-achievement.html"
+            aria-current="page"
+          >
+            <span class="nav-icon"
+              ><i class="bi bi-trophy" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Daftar Achievement</span>
+          </a>
+          <a class="nav-link" href="Verifikasi-laporan.html">
+            <span class="nav-icon"
+              ><i class="bi bi-file-text" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Verifikasi Laporan</span>
+          </a>
+          <a class="nav-link" href="Reward.html">
+            <span class="nav-icon"
+              ><i class="bi bi-award" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Reward</span>
+          </a>
+          <a class="nav-link" href="Riwayat-poin.html">
+            <span class="nav-icon"
+              ><i class="bi bi-coin" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Riwayat Poin</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">System running smoothly</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Switch color theme"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifications
+                  </div>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-sm"
+                    src="/tamplate/assets/images/administor.jpg"
+                    alt="Admin Hasan"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Admin Hasan</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="Profile.html">Profile</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="../Eksant/Landingpage%20-%20Login/login.html"
+                      >Sign out</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-people" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Data Mahasantri</h1>
+                  <p class="text-muted mb-0">
+                    Mengelola data mahasantri yang terdaftar di sistem EkSan.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <section class="panel mt-3">
+              <div class="panel-header">
+                <div>
+                  <h2 class="h5 mb-1 section-title">
+                    <i class="bi bi-table" aria-hidden="true"></i
+                    ><span>Data Mahasantri</span>
+                  </h2>
+                  <p class="text-muted mb-0">
+                    Cari dan kelola data mahasantri.
+                  </p>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input
+                  type="search"
+                  class="form-control"
+                  id="searchMahasantri"
+                  placeholder="Cari nama, jurusan, atau status Mahasantri..."
+                />
+              </div>
+              <div class="table-responsive">
+                <table
+                  class="table align-middle mb-0"
+                  id="usersTable"
+                  data-searchable-table
+                >
+                  <thead>
+                    <tr>
+                      <th scope="col">No</th>
+                      <th scope="col">Nama Mahasantri</th>
+                      <th scope="col">Jurusan</th>
+                      <th>Peminatan</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Joined</th>
+                      <th scope="col" class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelMahasantri"></tbody>
+                </table>
+                <div class="text-center p-4" id="emptyMahasantri">
+                  <i class="bi bi-emoji-neutral fs-2"></i>
+                  <br />
+                  <span>Belum ada data Mahasantri.</span>
+                </div>
+              </div>
+              <div
+                class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mt-3"
+              >
+                <p class="text-muted small mb-0" hidden>
+                  Menampilkan 1 sampai 25 dari 50 entri
+                </p>
+                <nav aria-label="Users pagination" hidden>
+                  <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item disabled">
+                      <a class="page-link" href="#">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                      <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">Next</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <!-- Identitas EkSan -->
+          <div class="footer-brand">
+            <span class="brand-icon">
+              <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            <span class="footer-brand-name">EKSANT</span>
+          </div>
+
+          <!-- Informasi Footer -->
+          <div class="footer-text">
+            <div>© Copyright 2026 EKSANT.</div>
+            <div>
+              Developed by <span>Efektivitas Santri</span> · Distributed by
+              <span>PeTIK</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal Detail Mahasantri -->
+    <div
+      class="modal fade"
+      id="modalDetailMahasantri"
+      tabindex="-1"
+      aria-labelledby="judulDetailMahasantri"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="judulDetailMahasantri">
+              Detail Mahasantri
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <small class="text-muted">ID Mahasantri</small>
+              <p class="fw-semibold mb-0" id="detailIdMahasantri">-</p>
+            </div>
+
+            <div class="mb-3">
+              <small class="text-muted">Nama Lengkap</small>
+              <p class="fw-semibold mb-0" id="detailNamaMahasantri">-</p>
+            </div>
+
+            <div class="mb-3">
+              <small class="text-muted">Jurusan</small>
+              <p class="fw-semibold mb-0" id="detailJurusanMahasantri">-</p>
+            </div>
+
+            <div class="mb-3">
+              <small class="text-muted">Status</small>
+              <p class="fw-semibold mb-0" id="detailStatusMahasantri">-</p>
+            </div>
+
+            <div>
+              <small class="text-muted">Tanggal Bergabung</small>
+              <p class="fw-semibold mb-0" id="detailTanggalMahasantri">-</p>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Mahasantri -->
+    <div
+      class="modal fade"
+      id="modalEditMahasantri"
+      tabindex="-1"
+      aria-labelledby="judulEditMahasantri"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="judulEditMahasantri">
+              Edit Data Mahasantri
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <form id="formEditMahasantri">
+            <div class="modal-body">
+              <input type="hidden" id="editIdMahasantri" />
+
+              <div class="mb-3">
+                <label for="editNamaMahasantri" class="form-label">
+                  Nama Mahasantri
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="editNamaMahasantri"
+                  readonly
+                />
+              </div>
+
+              <!-- Jurusan -->
+              <div class="mb-3">
+                <label for="editJurusanMahasantri" class="form-label">
+                  Jurusan
+                </label>
+                <select class="form-select" id="editJurusanMahasantri" required>
+                  <option value="">Pilih Jurusan</option>
+                  <option value="Pengelolaan Sistem dan Jaringan">
+                    Pengelolaan Sistem dan Jaringan
+                  </option>
+                  <option value="Pengembangan Perangkat Lunak">
+                    Pengembangan Perangkat Lunak
+                  </option>
+                </select>
+              </div>
+
+              <!-- Peminatan -->
+              <div class="mb-3">
+                <label for="editPeminatanMahasantri" class="form-label">
+                  Peminatan
+                </label>
+                <select
+                  class="form-select"
+                  id="editPeminatanMahasantri"
+                  disabled
+                >
+                  <option value="">Pilih Peminatan</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="editStatusMahasantri" class="form-label">
+                  Status
+                </label>
+                <select class="form-select" id="editStatusMahasantri">
+                  <option value="Mahasantri Aktif">Mahasantri Aktif</option>
+                  <option value="Mahasantri Nonaktif">
+                    Mahasantri Nonaktif
+                  </option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="editTanggalMahasantri" class="form-label">
+                  Tanggal Bergabung
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="editTanggalMahasantri"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Batal
+              </button>
+
+              <button type="submit" class="btn btn-primary">
+                Simpan Perubahan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="/tamplate/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/tamplate/assets/js/main.js"></script>
+    <script
+      src="https://kit.fontawesome.com/f7e122b0dd.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="Data-mahasantri.js"></script>
+  </body>
+</html>

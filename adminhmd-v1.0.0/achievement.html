@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="EkSan - Aplikasi Efektifitas Mahasantri"
+    />
+    <title>Achievement | EkSan</title>
+
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="../assets/vendors/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <style>
+      /* =========================================================
+        PENGATURAN TEMA WARNA (UNGU & OREN)
+       ========================================================= */
+      :root,
+      [data-bs-theme="dark"],
+      body.dark-mode {
+        --bg-main: #290044;
+        --bg-sidebar: #1f0033;
+        --bg-navbar: #3b0060;
+        --bg-card: #3e3e75;
+        --accent-orange: #c65a00;
+        --text-primary: #ffffff;
+        --text-muted: #d1b3ff;
+        --border-color: rgba(255, 255, 255, 0.1);
+        --btn-bg: rgba(255, 255, 255, 0.15);
+        --btn-text: #ffffff;
+        --btn-border: rgba(255, 255, 255, 0.3);
+      }
+
+      [data-bs-theme="light"],
+      body.light-theme,
+      .light-mode {
+        --bg-main: #f3ebfc;
+        --bg-sidebar: #3b0060;
+        --bg-navbar: #ffffff;
+        --bg-card: #ffffff;
+        --accent-orange: #e66000;
+        --text-primary: #290044;
+        --text-muted: #6b4c82;
+        --border-color: rgba(62, 62, 117, 0.12);
+        --btn-bg: #f0e6fa;
+        --btn-text: #290044;
+        --btn-border: #d1b3ff;
+      }
+
+      body,
+      .admin-shell,
+      .dashboard-content,
+      .admin-main {
+        background-color: var(--bg-main) !important;
+        color: var(--text-primary) !important;
+        transition: all 0.3s ease;
+      }
+
+      .admin-sidebar {
+        background-color: var(--bg-sidebar) !important;
+        transition: all 0.3s ease;
+      }
+      .admin-sidebar .nav-link {
+        color: #d1b3ff !important;
+      }
+      .admin-sidebar .nav-link.active,
+      .admin-sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+      }
+
+      .admin-navbar {
+        background-color: var(--bg-navbar) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+      }
+      .admin-navbar .profile-name,
+      .admin-navbar .icon-button {
+        color: var(--text-primary) !important;
+      }
+      .icon-button,
+      .sidebar-toggle,
+      .profile-button {
+        border-color: var(--border-color) !important;
+      }
+
+      .metric-card,
+      .panel {
+        background-color: var(--bg-card) !important;
+        border: 1px solid var(--border-color) !important;
+        color: var(--text-primary) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .metric-label,
+      .metric-value,
+      .section-title,
+      .page-heading h1,
+      .panel h2,
+      .panel p,
+      .panel span {
+        color: var(--text-primary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+
+      .btn-outline-light {
+        background-color: var(--btn-bg) !important;
+        color: var(--btn-text) !important;
+        border-color: var(--btn-border) !important;
+      }
+      .btn-outline-light:hover {
+        background-color: var(--accent-orange) !important;
+        color: #ffffff !important;
+        border-color: var(--accent-orange) !important;
+      }
+
+      .table {
+        color: var(--text-primary) !important;
+      }
+      .table td,
+      .table th {
+        border-color: var(--border-color) !important;
+        color: var(--text-primary) !important;
+      }
+
+      .admin-footer {
+        background-color: var(--bg-main) !important;
+        color: var(--text-muted) !important;
+        border-top: 1px solid var(--border-color) !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <div class="sidebar-backdrop" data-sidebar-close></div>
+
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Main navigation"
+      >
+        <div class="sidebar-header">
+          <a
+            class="brand-mark"
+            href="Dashboard-santri.html"
+            aria-label="EkSan dashboard"
+          >
+            <span class="brand-icon"
+              ><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i
+            ></span>
+            <span class="brand-copy">
+              <span class="brand-title">Eksant - santri</span>
+              <span class="brand-subtitle">Dashboard Santri</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="Dashboard-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-speedometer2" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="profile-santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-people" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Data Mahasantri</span>
+          </a>
+          <a class="nav-link" href="leabord&shop - santri.html">
+            <span class="nav-icon"
+              ><i class="bi bi-bar-chart-line" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Leaderboard & Shop</span>
+          </a>
+          <a
+            class="nav-link active"
+            href="achievement.html"
+            aria-current="page"
+          >
+            <span class="nav-icon"
+              ><i class="bi bi-award" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Achievement</span>
+          </a>
+          <a class="nav-link" href="html/forms.html">
+            <span class="nav-icon"
+              ><i class="bi bi-ui-checks-grid" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Formulir</span>
+          </a>
+          <a class="nav-link" href="html/components.html">
+            <span class="nav-icon"
+              ><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i
+            ></span>
+            <span class="nav-text">Komponen</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span class="sidebar-footer-text">System running smoothly</span>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <nav class="navbar admin-navbar navbar-expand">
+          <div class="container-fluid px-3 px-lg-4">
+            <button
+              class="sidebar-toggle"
+              type="button"
+              data-sidebar-toggle
+              aria-controls="adminSidebar"
+              aria-expanded="true"
+              aria-label="Toggle sidebar"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="navbar-actions ms-auto">
+              <button
+                class="icon-button theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Switch color theme"
+              >
+                <i
+                  class="bi bi-moon-stars"
+                  data-theme-icon
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="dropdown">
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Notifications"
+                >
+                  <span class="notification-dot"></span>
+                  <i class="bi bi-bell" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="dropdown-header fw-bold text-body">
+                    Notifications
+                  </div>
+                  <a class="dropdown-item" href="#">
+                    <span class="notification-title"
+                      >Pencapaian baru terbuka!</span
+                    >
+                    <span class="notification-time">10 menit yang lalu</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="dropdown">
+                <button
+                  class="profile-button dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <img
+                    class="avatar-img avatar-sm"
+                    src="../assets/images/avatar/avatar.jpg"
+                    alt="Nama santri"
+                  />
+                  <span class="profile-name d-none d-sm-inline"
+                    >Nama santri</span
+                  >
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="profile-santri.html"
+                      >Profile</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="loginproject.html">Keluar</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="dashboard-content">
+          <div class="container-fluid px-3 px-lg-4 py-4">
+            <div class="page-heading">
+              <div class="page-heading-copy">
+                <span class="page-icon"
+                  ><i class="bi bi-award" aria-hidden="true"></i
+                ></span>
+                <div>
+                  <h1 class="h3 mb-1">Daftar Achievement (Pencapaian)</h1>
+                  <p class="text-muted mb-0">
+                    Kumpulkan lencana dan selesaikan tantangan kebaikan setiap
+                    hari.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian Kartu Statistik Pencapaian -->
+            <section class="row g-3 mt-1" aria-label="Achievement metrics">
+              <div class="col-12 col-sm-6 col-xl-4">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Lencana Terbuka</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-patch-check-fill" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">4 / 18</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-4">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Total Poin Badge</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-star-fill" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">550 Pts</div>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-4">
+                <article class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-label">Level Santri</span>
+                    <span class="metric-icon"
+                      ><i class="bi bi-trophy-fill" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="metric-value">Level 2</div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Tabel / Daftar Pencapaian -->
+            <section class="panel mt-4">
+              <div class="panel-header">
+                <div>
+                  <h2 class="h5 mb-1 section-title">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span class="fw-bold"
+                      >Status Badge & Pencapaian Santri</span
+                    >
+                  </h2>
+                  <p class="text-muted mb-0">
+                    Daftar misi khusus untuk mendapatkan lencana prestise.
+                  </p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0" id="achievementTable">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Nama Achievement</th>
+                      <th>Syarat Pencapaian</th>
+                      <th>Kategori</th>
+                      <th>Status</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- 1. The Newbie -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-1.jpg"
+                            alt="The Newbie"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">The Newbie</span>
+                        <small class="text-muted">Dia yang bergabung kedalam medan perang</small>
+                      </td>
+                      <td>Menyelesaikan misi untuk pertama kalinya</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 2. Veteran warfield -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-2.jpg"
+                            alt="Veteran warfield"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Veteran warfield</span>
+                        <small class="text-muted">Jangan tanyakan pengalamannya</small>
+                      </td>
+                      <td>Menyelesaikan semua misi</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 3. Dawn Knight -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-3.jpg"
+                            alt="Dawn Knight"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Dawn Knight</span>
+                        <small class="text-muted">Dia yang selalu menyambut subuh dengan badan yang bersih</small>
+                      </td>
+                      <td>Mandi sebelum subuh selama seminggu</td>
+                      <td><span class="badge text-bg-info">Kebersihan</span></td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 4. The Morning Star -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-4.jpg"
+                            alt="The Morning Star"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">The Morning Star</span>
+                        <small class="text-muted">Kamu adalah penyejuk bagi sekitarmu</small>
+                      </td>
+                      <td>Mandi sebelum subuh selama sebulan</td>
+                      <td><span class="badge text-bg-info">Kebersihan</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses (12/30)</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 5. Emperor of the Sacred Night -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-1.jpg"
+                            alt="Emperor of the Sacred Night"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Emperor of the Sacred Night</span>
+                        <small class="text-muted">Kamu bagai malaikat</small>
+                      </td>
+                      <td>Mandi sebelum subuh selama 3 bulan tanpa putus</td>
+                      <td><span class="badge text-bg-info">Kebersihan</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 6. The point Hunter -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-2.jpg"
+                            alt="The point Hunter"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">The point Hunter</span>
+                        <small class="text-muted">Poin adalah segalanyaaa!!!</small>
+                      </td>
+                      <td>Menyelesaikan 7 misi dalam satu hari</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 7. Qur'an Buddy -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-3.jpg"
+                            alt="Qur'an Buddy"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Qur'an Buddy</span>
+                        <small class="text-muted">Tak pernah sekalipun berhenti bersamanya</small>
+                      </td>
+                      <td>Membaca 1 juz perhari selama seminggu tanpa putus</td>
+                      <td><span class="badge text-bg-success">Ibadah</span></td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 8. Guardian of the Verse -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-4.jpg"
+                            alt="Guardian of the Verse"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Guardian of the Verse</span>
+                        <small class="text-muted">Jika tak bersama maka muncullah rindu</small>
+                      </td>
+                      <td>Membaca 1 juz perhari selama sebulan tanpa putus</td>
+                      <td><span class="badge text-bg-success">Ibadah</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses (15/30)</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 9. Ahlul Qur'an -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-1.jpg"
+                            alt="Ahlul Qur'an"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Ahlul Qur'an</span>
+                        <small class="text-muted">Hidup semati dengannya</small>
+                      </td>
+                      <td>Membaca 1 juz perhari selama 6 bulan tanpa putus</td>
+                      <td><span class="badge text-bg-success">Ibadah</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 10. The Number One -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-2.jpg"
+                            alt="The Number One"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">The Number One</span>
+                        <small class="text-muted">Dia ada di atas teman-temannya</small>
+                      </td>
+                      <td>Berada di puncak leaderboard selama seminggu</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 11. Win streak -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-3.jpg"
+                            alt="Win streak"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Win streak</span>
+                        <small class="text-muted">Dia yang tak tergoyahkan</small>
+                      </td>
+                      <td>Berada di puncak leaderboard selama sebulan</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 12. The undefeat -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-4.jpg"
+                            alt="The undefeat"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">The undefeat</span>
+                        <small class="text-muted">Dia yang tak mengenal arti kekalahan</small>
+                      </td>
+                      <td>Berada di puncak leaderboard selama 2 bulan berturut-turut</td>
+                      <td><span class="badge text-bg-secondary">Umum</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 13. Guardian of the night -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-1.jpg"
+                            alt="Guardian of the night"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Guardian of the night</span>
+                        <small class="text-muted">Malam yang selalu ia lalui dengan sujud</small>
+                      </td>
+                      <td>Tak pernah putus tahajud selama seminggu</td>
+                      <td><span class="badge text-bg-success">Ibadah</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses (3/7)</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 14. Archon abyss -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-2.jpg"
+                            alt="Archon abyss"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Archon abyss</span>
+                        <small class="text-muted">Malam adalah dirinya dan dirinya adalah malam itu sendiri</small>
+                      </td>
+                      <td>Tak pernah putus tahajud selama sebulan</td>
+                      <td><span class="badge text-bg-success">Ibadah</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 15. Si aqua -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-3.jpg"
+                            alt="Si aqua"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Si aqua</span>
+                        <small class="text-muted">Tak mandi maka tak bersih</small>
+                      </td>
+                      <td>Selalu mandi sore sebelum jam 17.30 selama 12 hari</td>
+                      <td><span class="badge text-bg-info">Kebersihan</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses (8/12)</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 16. Si Paling Wangi -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-4.jpg"
+                            alt="Si Paling Wangi"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Si Paling Wangi</span>
+                        <small class="text-muted">Tak mandi maka mati</small>
+                      </td>
+                      <td>Selalu mandi sore sebelum jam 17.30 selama 30 hari</td>
+                      <td><span class="badge text-bg-info">Kebersihan</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 17. Tukang makan -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-1.jpg"
+                            alt="Tukang makan"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Tukang makan</span>
+                        <small class="text-muted">Porsimu sesuai dengan beratmu</small>
+                      </td>
+                      <td>Berada di dapur sebelum lewat 15 menit selama seminggu berturut-turut</td>
+                      <td><span class="badge text-bg-warning text-dark">Kedisiplinan</span></td>
+                      <td><span class="badge bg-success">Selesai</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 18. Rakus -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-2.jpg"
+                            alt="Rakus"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Rakus</span>
+                        <small class="text-muted">Selamat kamu menjadi orang gemuk, wkwkwkwk.</small>
+                      </td>
+                      <td>Berada di dapur sebelum lewat 15 menit selama 15 hari berturut-turut</td>
+                      <td><span class="badge text-bg-warning text-dark">Kedisiplinan</span></td>
+                      <td><span class="badge bg-warning text-dark">Proses (10/15)</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                    <!-- 19. Zombi -->
+                    <tr>
+                      <td>
+                        <div class="table-media">
+                          <img
+                            class="product-thumb"
+                            src="../assets/images/ecommerce/product-3.jpg"
+                            alt="Zombi"
+                          />
+                        </div>
+                      </td>
+                      <td>
+                        <span class="fw-bold d-block">Zombi</span>
+                        <small class="text-muted">Awas... Pemakan segalanya lewat!</small>
+                      </td>
+                      <td>Berada di dapur sebelum lewat 15 menit selama sebulan berturut-turut</td>
+                      <td><span class="badge text-bg-warning text-dark">Kedisiplinan</span></td>
+                      <td><span class="badge bg-secondary">Terkunci</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-outline-light btn-sm" type="button">Detail</button>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="admin-footer">
+          <div class="container-fluid px-3 px-lg-4">
+            <span
+              >Copyright 2026 EkSan. <br />
+              Developed by
+              <a
+                target="_blank"
+                class="fw-bold text-success"
+                href="https://github.com/HasanMahmudDev"
+                >EkSan Community</a
+              >
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="project.js"></script>
+  </body>
+</html>
