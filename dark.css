@@ -65,3 +65,65 @@ body.dark .orange {
 body.dark .green {
     background: #16342b;
 }
+
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .task-list-header input {
+    background: #14151f;
+    border-color: #2f3248;
+    color: #e6e7ee;
+}
+
+body.dark .form-group input:focus,
+body.dark .form-group select:focus,
+body.dark .task-list-header input:focus {
+    border-color: #8b7bf0;
+}
+
+body.dark .btn-cancel {
+    background: #2f3248;
+    color: #d5d7e2;
+}
+
+body.dark .filter-btn {
+    background: #2a2d42;
+    color: #a0a3b1;
+}
+
+body.dark .filter-btn.active {
+    background: #6956d8;
+    color: white;
+}
+
+body.dark .task-item {
+    border-color: #2a2d42;
+}
+
+body.dark .task-completed {
+    color: #6b6f85;
+}
+
+body.dark .btn-edit {
+    background: #2a2650;
+    color: #a99cff;
+}
+
+body.dark .btn-delete {
+    background: #3a2024;
+    color: #ff8a8a;
+}
+
+body.dark .priority.Tinggi {
+    background: #3a2024;
+    color: #ff8a8a;
+}
+
+body.dark .priority.Sedang {
+    background: #3a2e1c;
+    color: #f0b45a;
+}
+
+body.dark .priority.Rendah {
+    background: #16342b;
+    color: #4fd1a1;
+}
