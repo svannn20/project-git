@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Semua Tugas</title>
+    <link rel="stylesheet" href="all-task.css">
+    <!-- FontAwesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar / Navigasi Sederhana -->
+        <aside class="sidebar">
+            <h2>TaskFlow</h2>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="all-tasks.html"><i class="fas fa-tasks"></i> Semua Tugas</a></li>
+                <li><a href="my-account.html"><i class="fas fa-user"></i> My Account</a></li>
+            </ul>
+        </aside>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <header>
+                <h1>Semua Tugas</h1>
+                <p>Kelola dan pantau seluruh daftar tugas tim di sini.</p>
+            </header>
+
+            <!-- Bagian Filter & Tabel -->
+            <section class="task-section">
+                <div class="table-actions">
+                    <input type="text" placeholder="Cari tugas..." class="search-input">
+                    <button class="btn-primary"><i class="fas fa-plus"></i> Tambah Tugas</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Tugas</th>
+                                <th>Kategori</th>
+                                <th>Prioritas</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Implementasi Halaman All Tasks</td>
+                                <td>Pengembangan</td>
+                                <td><span class="badge high">Tinggi</span></td>
+                                <td>10 Des 2026</td>
+                                <td><span class="status-badge in-progress">Dalam Proses</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Desain UI/UX Halaman My Account</td>
+                                <td>Desain</td>
+                                <td><span class="badge medium">Sedang</span></td>
+                                <td>12 Des 2026</td>
+                                <td><span class="status-badge pending">Belum</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Setup Repositori GitHub & Kolaborator</td>
+                                <td>Git / DevOps</td>
+                                <td><span class="badge low">Rendah</span></td>
+                                <td>05 Des 2026</td>
+                                <td><span class="status-badge completed">Selesai</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
