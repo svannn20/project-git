@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow - Task Management</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lampiran.css">
 </head>
 <body>
 
@@ -172,6 +173,33 @@
 
             </section>
 
+            <!-- ===== Lampiran & Catatan (Hafiz) ===== -->
+            <section id="lampiran-catatan" class="lc-box">
+                <h2>Lampiran &amp; Catatan Tugas</h2>
+                <label>Pilih tugas
+                    <select id="lc-tugas"></select>
+                </label>
+
+                <div class="lc-kolom">
+                    <div class="lc-panel">
+                        <h3>Lampiran Dokumen</h3>
+                        <input type="file" id="lc-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg">
+                        <button type="button" id="lc-upload" class="btn-primary">Upload</button>
+                        <p id="lc-pesan-file" class="lc-pesan"></p>
+                        <ul id="lc-daftar-file"></ul>
+                    </div>
+
+                    <div class="lc-panel">
+                        <h3>Catatan / Komentar</h3>
+                        <textarea id="lc-teks" rows="3" placeholder="Tulis catatan..."></textarea>
+                        <button type="button" id="lc-kirim" class="btn-primary">Kirim Catatan</button>
+                        <p id="lc-pesan-komentar" class="lc-pesan"></p>
+                        <ul id="lc-daftar-komentar"></ul>
+                    </div>
+                </div>
+            </section>
+            <!-- ===== Akhir Lampiran & Catatan ===== -->
+
             <footer class="footer">
                 © 2026 TaskFlow. Dibuat oleh Kelompok Yakuza.
             </footer>
@@ -180,5 +208,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="lampiran.js"></script>
 </body>
 </html>
