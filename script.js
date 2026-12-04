@@ -320,3 +320,119 @@ function updateStatistics() {
 // =================================
 
 renderTasks();
+
+// =================================
+// MY ACCOUNT
+// =================================
+
+const accountPage = document.getElementById("account-page");
+
+const dashboardMenu = document.getElementById("dashboard-menu");
+const accountMenu = document.getElementById("account-menu");
+const profileLink = document.getElementById("profile-link");
+
+const dashboardTitle = document.querySelector(".topbar h1");
+const dashboardSubtitle = document.querySelector(".topbar p");
+
+const dashboardSections = document.querySelectorAll(
+    ".stats-container, .task-form-card, .task-list-card, .footer"
+);
+
+const accountForm = document.getElementById("account-form");
+
+const accountName = document.getElementById("account-name");
+const accountEmail = document.getElementById("account-email");
+const accountUsername = document.getElementById("account-username");
+
+const accountAvatar = document.getElementById("account-avatar");
+const accountDisplayName = document.getElementById("account-display-name");
+
+const profileAvatar = document.getElementById("profile-avatar");
+const profileName = document.getElementById("profile-name");
+
+// Data profil
+let profile = JSON.parse(localStorage.getItem("taskflow_profile")) || {
+    name: "Hasan",
+    email: "hasan@email.com",
+    username: "hasan",
+    role: "Mahasiswa"
+};
+
+// Menampilkan data profil
+function renderProfile() {
+    accountName.value = profile.name;
+    accountEmail.value = profile.email;
+    accountUsername.value = profile.username;
+
+    accountDisplayName.textContent = profile.name;
+
+    const initial = profile.name.charAt(0).toUpperCase();
+
+    accountAvatar.textContent = initial;
+    profileAvatar.textContent = initial;
+    profileName.textContent = profile.name;
+
+    document.getElementById("account-role").value = profile.role;
+}
+
+// Berpindah halaman
+function showPage(page) {
+
+    const isAccount = page === "account";
+
+    dashboardSections.forEach(section => {
+        section.classList.toggle("hidden", isAccount);
+    });
+
+    accountPage.classList.toggle("hidden", !isAccount);
+
+    dashboardMenu.classList.toggle("active", !isAccount);
+    accountMenu.classList.toggle("active", isAccount);
+
+    dashboardTitle.textContent = isAccount ? "My Account" : "Dashboard";
+
+    dashboardSubtitle.textContent = isAccount
+        ? "Kelola informasi profil akun kamu."
+        : "Kelola semua tugasmu dengan mudah.";
+}
+
+// Menu Dashboard
+dashboardMenu.addEventListener("click", function(event) {
+    event.preventDefault();
+    showPage("dashboard");
+});
+
+// Menu My Account
+accountMenu.addEventListener("click", function(event) {
+    event.preventDefault();
+    showPage("account");
+});
+
+// Klik profil di bagian header
+profileLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    showPage("account");
+});
+
+// Simpan perubahan profil
+accountForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    profile.name = accountName.value.trim();
+    profile.email = accountEmail.value.trim();
+    profile.username = accountUsername.value.trim();
+
+    if (!profile.name || !profile.email || !profile.username) {
+        alert("Semua data harus diisi!");
+        return;
+    }
+
+    localStorage.setItem("taskflow_profile", JSON.stringify(profile));
+
+    renderProfile();
+
+    alert("Profil berhasil diperbarui!");
+});
+
+// Tampilkan profil saat halaman dibuka
+renderProfile();

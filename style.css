@@ -469,3 +469,56 @@ button, input, select {
         margin-left: 30px;
     }
 }
+
+/* MY ACCOUNT */
+
+.profile {
+    text-decoration: none;
+    color: #252b42;
+    cursor: pointer;
+}
+
+.account-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.025);
+    max-width: 750px;
+}
+
+.account-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.account-profile p {
+    color: #9296a6;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.account-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e9e4ff;
+    color: #6956d8;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#account-form {
+    max-width: 500px;
+}
+
+#account-form input:read-only {
+    background: #f5f6fa;
+    cursor: not-allowed;
+}
