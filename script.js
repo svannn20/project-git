@@ -436,3 +436,14 @@ accountForm.addEventListener("submit", function(event) {
 
 // Tampilkan profil saat halaman dibuka
 renderProfile();
+
+// =================================
+// CANCEL EDIT ACCOUNT
+// =================================
+
+const cancelAccountButton = document.getElementById("cancel-account");
+
+cancelAccountButton.addEventListener("click", function() {
+    renderProfile();
+    alert("Perubahan dibatalkan.");
+});

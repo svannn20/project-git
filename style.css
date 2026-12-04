@@ -522,3 +522,25 @@ button, input, select {
     background: #f5f6fa;
     cursor: not-allowed;
 }
+
+/* ACCOUNT ACTIONS */
+
+.account-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.account-actions button {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .account-actions {
+        flex-direction: column;
+    }
+
+    .account-actions button {
+        width: 100%;
+    }
+}

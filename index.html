@@ -153,49 +153,51 @@
         </section>
 
         <section class="account-card hidden" id="account-page">
+          <div class="section-heading">
+            <h2>My Account</h2>
+            <p>Kelola informasi profil akun kamu.</p>
+          </div>
 
-    <div class="section-heading">
-        <h2>My Account</h2>
-        <p>Kelola informasi profil akun kamu.</p>
-    </div>
+          <div class="account-profile">
+            <div class="account-avatar" id="account-avatar">H</div>
+            <div>
+              <h3 id="account-display-name">Hasan</h3>
+              <p>Informasi Profil</p>
+            </div>
+          </div>
 
-    <div class="account-profile">
-        <div class="account-avatar" id="account-avatar">H</div>
-        <div>
-            <h3 id="account-display-name">Hasan</h3>
-            <p>Informasi Profil</p>
-        </div>
-    </div>
+          <form id="account-form">
+            <div class="form-group">
+              <label for="account-name">Nama Lengkap</label>
+              <input type="text" id="account-name" required />
+            </div>
 
-    <form id="account-form">
+            <div class="form-group">
+              <label for="account-email">Email</label>
+              <input type="email" id="account-email" required />
+            </div>
 
-        <div class="form-group">
-            <label for="account-name">Nama Lengkap</label>
-            <input type="text" id="account-name" required>
-        </div>
+            <div class="form-group">
+              <label for="account-username">Username</label>
+              <input type="text" id="account-username" required />
+            </div>
 
-        <div class="form-group">
-            <label for="account-email">Email</label>
-            <input type="email" id="account-email" required>
-        </div>
+            <div class="form-group">
+              <label for="account-role">Role</label>
+              <input type="text" id="account-role" value="Mahasiswa" readonly />
+            </div>
 
-        <div class="form-group">
-            <label for="account-username">Username</label>
-            <input type="text" id="account-username" required>
-        </div>
+            <div class="account-actions">
+              <button type="submit" class="btn-primary">
+                Simpan Perubahan
+              </button>
 
-        <div class="form-group">
-            <label for="account-role">Role</label>
-            <input type="text" id="account-role" value="Mahasiswa" readonly>
-        </div>
-
-        <button type="submit" class="btn-primary">
-            Simpan Perubahan
-        </button>
-
-    </form>
-
-</section>
+              <button type="button" class="btn-cancel" id="cancel-account">
+                Batal
+              </button>
+            </div>
+          </form>
+        </section>
 
         <footer class="footer">
           © 2026 TaskFlow. Dibuat oleh Kelompok Yakuza.
