@@ -423,9 +423,27 @@ accountForm.addEventListener("submit", function(event) {
     profile.username = accountUsername.value.trim();
 
     if (!profile.name || !profile.email || !profile.username) {
-        alert("Semua data harus diisi!");
-        return;
-    }
+    alert("Semua data harus diisi!");
+    return;
+}
+
+// Validasi nama
+if (profile.name.length < 3) {
+    alert("Nama minimal 3 karakter!");
+    return;
+}
+
+// Validasi username
+if (/\s/.test(profile.username)) {
+    alert("Username tidak boleh menggunakan spasi!");
+    return;
+}
+
+// Validasi username minimal 3 karakter
+if (profile.username.length < 3) {
+    alert("Username minimal 3 karakter!");
+    return;
+}
 
     localStorage.setItem("taskflow_profile", JSON.stringify(profile));
 
