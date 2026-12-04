@@ -127,3 +127,9 @@ body.dark .priority.Rendah {
     background: #16342b;
     color: #4fd1a1;
 }
+
+body.dark .filter-extra select {
+    background: #14151f;
+    border-color: #2f3248;
+    color: #e6e7ee;
+}
