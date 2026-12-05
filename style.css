@@ -544,3 +544,23 @@ button, input, select {
         width: 100%;
     }
 }
+
+/* FOTO PROFIL */
+
+.account-avatar,
+.avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.account-avatar img,
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#account-photo-input {
+    cursor: pointer;
+}
