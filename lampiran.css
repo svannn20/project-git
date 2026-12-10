@@ -1,0 +1,10 @@
+.lc-box { margin-top: 24px; padding: 20px; border: 1px solid #ccc; border-radius: 12px; }
+.lc-box label { display: block; font-weight: 600; }
+.lc-box select, .lc-box textarea { width: 100%; padding: 8px; margin: 6px 0 10px; box-sizing: border-box; font: inherit; }
+.lc-kolom { display: flex; gap: 16px; flex-wrap: wrap; }
+.lc-panel { flex: 1 1 280px; min-width: 0; }
+.lc-box ul { list-style: none; padding: 0; margin: 10px 0 0; }
+.lc-box li { padding: 8px; margin-bottom: 6px; border: 1px solid #ccc; border-radius: 6px; word-break: break-word; }
+.lc-box li button { margin-left: 8px; cursor: pointer; }
+.lc-waktu { display: block; font-size: 12px; opacity: .7; }
+.lc-pesan { min-height: 1.2em; font-size: 14px; }
