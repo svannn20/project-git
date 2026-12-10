@@ -1,0 +1,164 @@
+
+/* ACCOUNT CARD */
+
+.account-card,
+.edit-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.025);
+}
+
+.account-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.account-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #e9e4ff;
+    color: #6956d8;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.account-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-header h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.account-header p {
+    color: #9296a6;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.account-badge {
+    color: #20a779;
+    font-size: 12px;
+}
+
+.account-card hr {
+    border: none;
+    border-top: 1px solid #eeeeee;
+    margin-bottom: 25px;
+}
+
+.account-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.account-heading h3 {
+    font-size: 17px;
+}
+
+.account-information {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.info-item label {
+    color: #9296a6;
+    font-size: 12px;
+}
+
+.info-item p {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* EDIT PROFILE */
+
+.edit-card .section-heading {
+    margin-bottom: 25px;
+}
+
+.edit-card .form-group {
+    margin-bottom: 18px;
+}
+
+.edit-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e3e4ec;
+    border-radius: 7px;
+    outline: none;
+}
+
+.edit-card input:focus {
+    border-color: #6956d8;
+}
+
+.edit-card label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .account-information {
+        grid-template-columns: 1fr;
+    }
+
+    .account-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .account-card,
+    .edit-card {
+        padding: 18px;
+    }
+}
+
+body.dark .account-card,
+body.dark .edit-card {
+    background: #1e2435;
+    color: #ffffff;
+}
+
+body.dark .account-card hr {
+    border-color: #343b50;
+}
+
+body.dark .edit-card input {
+    background: #252d40;
+    color: white;
+    border-color: #3a4358;
+}
+
+body.dark .account-avatar {
+    background: #342e55;
+    color: #b5a9ff;
+}

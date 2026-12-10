@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - TaskFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark.css">
+    <link rel="stylesheet" href="my-account.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✓</span>
+            <h2>TaskFlow</h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU</p>
+
+            <a href="index.html" class="menu-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="all-tasks.html" class="menu-item">
+                <span>☑</span> Semua Tugas
+            </a>
+
+            <a href="index.html#task-list" class="menu-item">
+                <span>◷</span> Aktivitas
+            </a>
+
+            <a href="my-account.html" class="menu-item active">
+                <span>👤</span> My Account
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Task Management App</p>
+            <small>Kelompok admin - Git Project</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>My Account</h1>
+                <p>Kelola informasi akun dan profil kamu.</p>
+            </div>
+
+            <div class="profile">
+                <button type="button" class="theme-toggle"
+                    id="theme-toggle" title="Ubah tema">
+                    🌙
+                </button>
+
+                <div class="avatar" id="top-avatar">U</div>
+                <span>My Account</span>
+            </div>
+        </header>
+
+        <!-- PROFILE INFORMATION -->
+        <section class="account-card">
+
+            <div class="account-header">
+
+                <div class="account-avatar" id="profile-avatar">
+                    U
+                </div>
+
+                <div>
+                    <h2 id="display-name">User TaskFlow</h2>
+                    <p id="display-username">@username</p>
+                    <span class="account-badge">● Aktif</span>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="account-heading">
+                <h3>Informasi Profil</h3>
+
+                <button class="btn-primary" id="edit-button">
+                    ✎ Edit Profil
+                </button>
+            </div>
+
+            <div class="account-information">
+
+                <div class="info-item">
+                    <label>Nama Lengkap</label>
+                    <p id="info-name"></p>
+                </div>
+
+                <div class="info-item">
+                    <label>Username</label>
+                    <p id="info-username"></p>
+                </div>
+
+                <div class="info-item">
+                    <label>Email</label>
+                    <p id="info-email"></p>
+                </div>
+
+                <div class="info-item">
+                    <label>Tanggal Bergabung</label>
+                    <p id="info-joined"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDIT PROFILE -->
+        <section class="edit-card hidden" id="edit-card">
+
+            <div class="section-heading">
+                <h2>Edit Profil</h2>
+                <p>Perbarui informasi akun TaskFlow kamu.</p>
+            </div>
+
+            <form id="profile-form">
+
+                <div class="form-group">
+                    <label for="input-name">Nama Lengkap</label>
+                    <input type="text" id="input-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-username">Username</label>
+                    <input type="text" id="input-username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-email">Email</label>
+                    <input type="email" id="input-email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-photo">Foto Profil</label>
+                    <input type="file" id="input-photo" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Simpan Perubahan
+                </button>
+
+                <button type="button" class="btn-cancel"
+                    id="cancel-button">
+                    Batal
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 TaskFlow. Dibuat oleh Kelompok Yakuza.
+        </footer>
+
+    </main>
+</div>
+
+<script src="my-account.js"></script>
+
+</body>
+</html>
