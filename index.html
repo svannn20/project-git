@@ -51,10 +51,9 @@
               🌙
             </button>
 
-            <a href="my-account.html" class="profile-link">
-              <div class="avatar">U</div>
-              <span>My Account</span>
-            </a>
+            <a href="my-account.html" class="menu-item"
+              ><span>👤</span> My Account</a
+            >`
           </div>
         </header>
 
@@ -186,42 +185,46 @@
           </div>
 
           <div id="task-list-container"></div>
+          <div id="pagination-container" class="pagination"></div>
         </section>
 
         <!-- ===== Lampiran & Catatan (Hafiz) ===== -->
-        <section id="lampiran-catatan" class="lc-box">
-          <h2>Lampiran &amp; Catatan Tugas</h2>
-          <label
-            >Pilih tugas
+        <section class="lc-box" id="lampiran-catatan">
+          <div class="section-heading">
+            <h2>Lampiran & Catatan Tugas</h2>
+            <p>
+              Pilih tugas untuk mengunggah file lampiran atau menambahkan
+              catatan.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="lc-tugas">Pilih tugas</label>
             <select id="lc-tugas"></select>
-          </label>
+          </div>
 
           <div class="lc-kolom">
             <div class="lc-panel">
-              <h3>Lampiran Dokumen</h3>
-              <input
-                type="file"
-                id="lc-file"
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg"
-              />
-              <button type="button" id="lc-upload" class="btn-primary">
+              <label for="lc-file">Upload Lampiran (maks. 1 MB)</label>
+              <input type="file" id="lc-file" />
+              <button type="button" class="btn-primary" id="lc-upload">
                 Upload
               </button>
-              <p id="lc-pesan-file" class="lc-pesan"></p>
+              <p class="lc-pesan" id="lc-pesan-file"></p>
               <ul id="lc-daftar-file"></ul>
             </div>
 
             <div class="lc-panel">
-              <h3>Catatan / Komentar</h3>
+              <label for="lc-teks">Catatan Tugas</label>
               <textarea
                 id="lc-teks"
                 rows="3"
-                placeholder="Tulis catatan..."
+                placeholder="Tulis catatan tugas di sini..."
               ></textarea>
-              <button type="button" id="lc-kirim" class="btn-primary">
-                Kirim Catatan
+              <button type="button" class="btn-primary" id="lc-kirim">
+                Simpan Catatan
               </button>
-              <p id="lc-pesan-komentar" class="lc-pesan"></p>
+              <p class="lc-pesan" id="lc-pesan-komentar"></p>
               <ul id="lc-daftar-komentar"></ul>
             </div>
           </div>

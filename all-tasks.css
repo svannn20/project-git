@@ -137,6 +137,48 @@
     font-size: 13px;
 }
 
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    border: 1px solid #e3e4ec;
+    background: #ffffff;
+    color: #252b42;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.page-btn.active {
+    background: #6956d8;
+    color: #ffffff;
+    border-color: #6956d8;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body.dark .page-btn {
+    background: #2a2d42;
+    color: #e6e7ee;
+    border-color: #2f3248;
+}
+
+body.dark .page-btn.active {
+    background: #6956d8;
+    color: #ffffff;
+    border-color: #6956d8;
+}
+
 @media (max-width: 600px) {
     .task-list-header {
         align-items: stretch;

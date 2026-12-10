@@ -5,6 +5,7 @@ const taskPriority = document.getElementById("task-priority");
 const taskDate = document.getElementById("task-date");
 
 const taskListContainer = document.getElementById("task-list-container");
+const paginationContainer = document.getElementById("pagination-container");
 const searchInput = document.getElementById("search-task");
 
 const submitButton = document.getElementById("submit-button");
@@ -14,89 +15,136 @@ const totalTasks = document.getElementById("total-tasks");
 const pendingTasks = document.getElementById("pending-tasks");
 const completedTasks = document.getElementById("completed-tasks");
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-let editingId = null;
-
-let currentFilter = "Semua";
-
 const filterCategory = document.getElementById("filter-category");
 const filterPriority = document.getElementById("filter-priority");
 const sortTasks = document.getElementById("sort-tasks");
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let editingId = null;
+let currentFilter = "Semua";
+let currentPage = 1;
+const TASKS_PER_PAGE = 5;
 
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+function getFilteredAndSortedTasks() {
+    const keyword = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    const selectedCategory = filterCategory ? filterCategory.value : "Semua";
+    const selectedPriority = filterPriority ? filterPriority.value : "Semua";
+    const selectedSort = sortTasks ? sortTasks.value : "default";
 
-function renderTasks() {
-
-    taskListContainer.innerHTML = "";
-
-    const keyword = searchInput.value.toLowerCase();
-
-    const filteredTasks = tasks.filter(task => {
-
+    const filtered = tasks.filter(task => {
         const matchesSearch = task.title.toLowerCase().includes(keyword);
 
         let matchesFilter = true;
-
         if (currentFilter === "Belum Selesai") {
             matchesFilter = !task.completed;
-        }
-
-        if (currentFilter === "Selesai") {
+        } else if (currentFilter === "Selesai") {
             matchesFilter = task.completed;
         }
 
-                const matchesCategory =
-                  filterCategory.value === "Semua" ||
-                  task.category === filterCategory.value;
-                const matchesPriority =
-                  filterPriority.value === "Semua" ||
-                  task.priority === filterPriority.value;
+        const matchesCategory =
+            selectedCategory === "Semua" || task.category === selectedCategory;
 
-                return (
-                  matchesSearch &&
-                  matchesFilter &&
-                  matchesCategory &&
-                  matchesPriority
-                );
+        const matchesPriority =
+            selectedPriority === "Semua" || task.priority === selectedPriority;
+
+        return matchesSearch && matchesFilter && matchesCategory && matchesPriority;
     });
 
-        if (sortTasks.value === "deadline") {
-          filteredTasks.sort((a, b) => {
+    if (selectedSort === "deadline") {
+        filtered.sort((a, b) => {
             if (!a.date && !b.date) return 0;
             if (!a.date) return 1;
             if (!b.date) return -1;
             return a.date.localeCompare(b.date);
-          });
-        }
+        });
+    } else if (selectedSort === "prioritas") {
+        const urutan = { Tinggi: 1, Sedang: 2, Rendah: 3 };
+        filtered.sort((a, b) => (urutan[a.priority] || 99) - (urutan[b.priority] || 99));
+    }
 
-        if (sortTasks.value === "prioritas") {
-          const urutan = { Tinggi: 1, Sedang: 2, Rendah: 3 };
-          filteredTasks.sort((a, b) => urutan[a.priority] - urutan[b.priority]);
-        }
+    return filtered;
+}
+
+function renderPagination(totalItems) {
+    if (!paginationContainer) return;
+    paginationContainer.innerHTML = "";
+
+    const totalPages = Math.ceil(totalItems / TASKS_PER_PAGE);
+    if (totalPages <= 1) return;
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-btn";
+    prevBtn.textContent = "Sebelumnya";
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener("click", () => {
+        currentPage -= 1;
+        renderTasks();
+    });
+    paginationContainer.appendChild(prevBtn);
+
+    for (let page = 1; page <= totalPages; page++) {
+        const pageBtn = document.createElement("button");
+        pageBtn.type = "button";
+        pageBtn.className = `page-btn ${page === currentPage ? "active" : ""}`;
+        pageBtn.textContent = String(page);
+        pageBtn.addEventListener("click", () => {
+            currentPage = page;
+            renderTasks();
+        });
+        paginationContainer.appendChild(pageBtn);
+    }
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-btn";
+    nextBtn.textContent = "Berikutnya";
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener("click", () => {
+        currentPage += 1;
+        renderTasks();
+    });
+    paginationContainer.appendChild(nextBtn);
+}
+
+function renderTasks() {
+    if (!taskListContainer) return;
+
+    taskListContainer.innerHTML = "";
+
+    const filteredTasks = getFilteredAndSortedTasks();
+    updateStatistics();
 
     if (filteredTasks.length === 0) {
-
         taskListContainer.innerHTML = `
             <div class="empty-state">
                 Belum ada tugas yang ditemukan.
             </div>
         `;
-
-        updateStatistics();
+        if (paginationContainer) paginationContainer.innerHTML = "";
         return;
     }
 
-    filteredTasks.forEach(task => {
+    const totalPages = Math.ceil(filteredTasks.length / TASKS_PER_PAGE);
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
 
+    const startIndex = (currentPage - 1) * TASKS_PER_PAGE;
+    const paginatedTasks = filteredTasks.slice(startIndex, startIndex + TASKS_PER_PAGE);
+
+    paginatedTasks.forEach(task => {
         const taskElement = document.createElement("div");
-
         taskElement.className = "task-item";
 
-        // Menggunakan textContent untuk menampilkan input pengguna
         const info = document.createElement("div");
         info.className = "task-info";
 
@@ -111,7 +159,6 @@ function renderTasks() {
 
         const title = document.createElement("h3");
         title.textContent = task.title;
-
         if (task.completed) {
             title.classList.add("task-completed");
         }
@@ -133,247 +180,173 @@ function renderTasks() {
         details.append(title, meta);
         info.append(checkbox, details);
 
-        // Tombol aksi
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
         const editButton = document.createElement("button");
+        editButton.type = "button";
         editButton.className = "btn-edit";
         editButton.textContent = "Edit";
         editButton.addEventListener("click", () => editTask(task.id));
 
         const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
         deleteButton.className = "btn-delete";
         deleteButton.textContent = "Hapus";
         deleteButton.addEventListener("click", () => deleteTask(task.id));
 
         actions.append(editButton, deleteButton);
-
         taskElement.append(info, actions);
-
         taskListContainer.appendChild(taskElement);
-
     });
 
-    updateStatistics();
+    renderPagination(filteredTasks.length);
 }
 
-// =================================
-// CREATE TASK
-// =================================
+// CREATE & UPDATE TASK
+if (taskForm) {
+    taskForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-taskForm.addEventListener("submit", function(event) {
+        const title = taskTitle.value.trim();
+        if (!title) {
+            alert("Nama tugas tidak boleh kosong!");
+            return;
+        }
 
-    event.preventDefault();
+        if (editingId !== null) {
+            const taskIndex = tasks.findIndex(task => task.id === editingId);
+            if (taskIndex !== -1) {
+                tasks[taskIndex] = {
+                    ...tasks[taskIndex],
+                    title: title,
+                    category: taskCategory.value,
+                    priority: taskPriority.value,
+                    date: taskDate.value
+                };
+            }
 
-    const title = taskTitle.value.trim();
-
-    if (!title) {
-        alert("Nama tugas tidak boleh kosong!");
-        return;
-    }
-
-    if (editingId !== null) {
-
-        // UPDATE TASK
-        const taskIndex = tasks.findIndex(task => task.id === editingId);
-
-        if (taskIndex !== -1) {
-
-            tasks[taskIndex] = {
-                ...tasks[taskIndex],
+            editingId = null;
+            if (submitButton) submitButton.textContent = "+ Tambah Tugas";
+            if (cancelButton) cancelButton.classList.add("hidden");
+        } else {
+            const newTask = {
+                id: Date.now(),
                 title: title,
                 category: taskCategory.value,
                 priority: taskPriority.value,
-                date: taskDate.value
+                date: taskDate.value,
+                completed: false
             };
-
+            tasks.push(newTask);
         }
 
-        editingId = null;
-
-        submitButton.textContent = "+ Tambah Tugas";
-        cancelButton.classList.add("hidden");
-
-    } else {
-
-        // CREATE TASK
-        const newTask = {
-            id: Date.now(),
-            title: title,
-            category: taskCategory.value,
-            priority: taskPriority.value,
-            date: taskDate.value,
-            completed: false
-        };
-
-        tasks.push(newTask);
-
-    }
-
-    saveTasks();
-    renderTasks();
-
-    taskForm.reset();
-});
-
-// =================================
-// UPDATE TASK STATUS
-// =================================
+        saveTasks();
+        renderTasks();
+        taskForm.reset();
+    });
+}
 
 function toggleTask(id) {
-
-    tasks = tasks.map(task => {
-
-        if (task.id === id) {
-            return {
-                ...task,
-                completed: !task.completed
-            };
-        }
-
-        return task;
-    });
-
+    tasks = tasks.map(task =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+    );
     saveTasks();
     renderTasks();
 }
 
-// =================================
-// EDIT TASK
-// =================================
-
 function editTask(id) {
-
     const task = tasks.find(task => task.id === id);
-
-    if (!task) return;
+    if (!task || !taskTitle) return;
 
     editingId = id;
-
     taskTitle.value = task.title;
-    taskCategory.value = task.category;
-    taskPriority.value = task.priority;
-    taskDate.value = task.date;
+    if (taskCategory) taskCategory.value = task.category;
+    if (taskPriority) taskPriority.value = task.priority;
+    if (taskDate) taskDate.value = task.date || "";
 
-    submitButton.textContent = "Simpan Perubahan";
-    cancelButton.classList.remove("hidden");
+    if (submitButton) submitButton.textContent = "Simpan Perubahan";
+    if (cancelButton) cancelButton.classList.remove("hidden");
 
     taskTitle.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+if (cancelButton) {
+    cancelButton.addEventListener("click", function() {
+        editingId = null;
+        if (taskForm) taskForm.reset();
+        if (submitButton) submitButton.textContent = "+ Tambah Tugas";
+        cancelButton.classList.add("hidden");
     });
 }
 
-// =================================
-// CANCEL EDIT
-// =================================
-
-cancelButton.addEventListener("click", function() {
-
-    editingId = null;
-
-    taskForm.reset();
-
-    submitButton.textContent = "+ Tambah Tugas";
-    cancelButton.classList.add("hidden");
-
-});
-
-// =================================
-// DELETE TASK
-// =================================
-
 function deleteTask(id) {
-
     const confirmation = confirm("Apakah kamu yakin ingin menghapus tugas ini?");
-
     if (!confirmation) return;
 
     tasks = tasks.filter(task => task.id !== id);
-
     saveTasks();
     renderTasks();
 }
 
-// =================================
-// SEARCH TASK
-// =================================
-
-searchInput.addEventListener("input", renderTasks);
-
-// =================================
-// FILTER TASK
-// =================================
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-        currentFilter = this.dataset.filter;
-
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        currentPage = 1;
         renderTasks();
-
     });
-
-});
-
-// =================================
-// STATISTICS
-// =================================
-
-function updateStatistics() {
-
-    const total = tasks.length;
-
-    const completed = tasks.filter(task => task.completed).length;
-
-    const pending = total - completed;
-
-    totalTasks.textContent = total;
-    completedTasks.textContent = completed;
-    pendingTasks.textContent = pending;
 }
 
-// =================================
-// FILTER KATEGORI, PRIORITAS, URUTAN
-// =================================
-
-[filterCategory, filterPriority, sortTasks].forEach(element => {
-    element.addEventListener("change", renderTasks);
+const filterButtons = document.querySelectorAll(".filter-btn");
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+        currentFilter = this.dataset.filter;
+        currentPage = 1;
+        renderTasks();
+    });
 });
 
-// =================================
-// DARK MODE
-// =================================
+function updateStatistics() {
+    const total = tasks.length;
+    const completed = tasks.filter(task => task.completed).length;
+    const pending = total - completed;
 
+    if (totalTasks) totalTasks.textContent = total;
+    if (completedTasks) completedTasks.textContent = completed;
+    if (pendingTasks) pendingTasks.textContent = pending;
+}
+
+[filterCategory, filterPriority, sortTasks].forEach(element => {
+    if (element) {
+        element.addEventListener("change", function() {
+            currentPage = 1;
+            renderTasks();
+        });
+    }
+});
+
+// DARK MODE
 const themeToggle = document.getElementById("theme-toggle");
 
 function applyTheme(theme) {
     document.body.classList.toggle("dark", theme === "dark");
-    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (themeToggle) {
+        themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
 }
 
 applyTheme(localStorage.getItem("theme") || "light");
 
-themeToggle.addEventListener("click", function() {
-    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
-    localStorage.setItem("theme", newTheme);
-    applyTheme(newTheme);
-});
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+        const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+        localStorage.setItem("theme", newTheme);
+        applyTheme(newTheme);
+    });
+}
 
-// =================================
 // INITIALIZE APPLICATION
-// =================================
-
+updateStatistics();
 renderTasks();

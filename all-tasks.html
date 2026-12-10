@@ -6,6 +6,7 @@
     <title>TaskFlow - Semua Tugas</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="all-tasks.css">
+    <link rel="stylesheet" href="dark.css">
 </head>
 <body>
 
@@ -28,9 +29,11 @@
                     <span>☑</span> Semua Tugas
                 </a>
 
-                <a href="#" class="menu-item">
+                <a href="index.html#task-list" class="menu-item">
                     <span>◷</span> Aktivitas
                 </a>
+
+                
             </div>
 
             <div class="sidebar-footer">
@@ -48,8 +51,13 @@
                 </div>
 
                 <div class="profile">
-                    <div class="avatar">U</div>
-                    <span>My Account</span>
+                    <button type="button" class="theme-toggle" id="theme-toggle" title="Ubah tema">
+                        🌙
+                    </button>
+
+                    <a href="my-account.html" class="menu-item">
+                    <span>👤</span> My Account
+                </a>
                 </div>
             </header>
 
@@ -82,13 +90,34 @@
                     </button>
                 </div>
 
-                <div id="task-list-container">
+                <div class="filter-extra">
+                    <select id="filter-category">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Pekerjaan">Pekerjaan</option>
+                        <option value="Pribadi">Pribadi</option>
+                    </select>
+
+                    <select id="filter-priority">
+                        <option value="Semua">Semua Prioritas</option>
+                        <option value="Tinggi">Tinggi</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Rendah">Rendah</option>
+                    </select>
+
+                    <select id="sort-tasks">
+                        <option value="default">Urutan Awal</option>
+                        <option value="deadline">Deadline Terdekat</option>
+                        <option value="prioritas">Prioritas Tertinggi</option>
+                    </select>
                 </div>
+
+                <div id="task-list-container"></div>
+                <div id="pagination-container" class="pagination"></div>
 
             </section>
 
             <footer class="footer">
-                © 2026 TaskFlow. Dibuat oleh Kelompok Yakuza.
+                © 2026 TaskFlow. Dibuat oleh Kelompok admin.
             </footer>
 
         </main>
