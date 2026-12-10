@@ -1,0 +1,154 @@
+.task-list-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.025);
+}
+
+.task-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.task-list-header h2 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.task-list-header p,
+.task-list-header input {
+    font: inherit;
+}
+
+.task-list-header input {
+    border: 1px solid #e3e4ec;
+    padding: 12px;
+    border-radius: 7px;
+    outline: none;
+    width: 100%;
+    max-width: 220px;
+    background: white;
+}
+
+.task-list-header input:focus {
+    border-color: #6956d8;
+}
+
+.filter-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    background: #f4f4f8;
+    color: #777d91;
+    cursor: pointer;
+    font-size: 12px;
+    font: inherit;
+}
+
+.filter-btn.active {
+    background: #6956d8;
+    color: white;
+}
+
+.task-item {
+    border: 1px solid #eeeeF3;
+    border-radius: 9px;
+    padding: 17px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+}
+
+.task-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #6956d8;
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+.task-details h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+    color: #252b42;
+}
+
+.task-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: #9296a6;
+    font-size: 11px;
+}
+
+.task-completed {
+    text-decoration: line-through;
+    color: #a0a3b1;
+}
+
+.priority {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.priority.Tinggi {
+    color: #dc4b4b;
+    background: #fff0f0;
+}
+
+.priority.Sedang {
+    color: #d18b22;
+    background: #fff5e3;
+}
+
+.priority.Rendah {
+    color: #159b6b;
+    background: #e7f8f0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 10px;
+    color: #9296a6;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .task-list-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .task-list-header input {
+        max-width: 100%;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -20,6 +20,10 @@ let editingId = null;
 
 let currentFilter = "Semua";
 
+const filterCategory = document.getElementById("filter-category");
+const filterPriority = document.getElementById("filter-priority");
+const sortTasks = document.getElementById("sort-tasks");
+
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
@@ -45,8 +49,34 @@ function renderTasks() {
             matchesFilter = task.completed;
         }
 
-        return matchesSearch && matchesFilter;
+                const matchesCategory =
+                  filterCategory.value === "Semua" ||
+                  task.category === filterCategory.value;
+                const matchesPriority =
+                  filterPriority.value === "Semua" ||
+                  task.priority === filterPriority.value;
+
+                return (
+                  matchesSearch &&
+                  matchesFilter &&
+                  matchesCategory &&
+                  matchesPriority
+                );
     });
+
+        if (sortTasks.value === "deadline") {
+          filteredTasks.sort((a, b) => {
+            if (!a.date && !b.date) return 0;
+            if (!a.date) return 1;
+            if (!b.date) return -1;
+            return a.date.localeCompare(b.date);
+          });
+        }
+
+        if (sortTasks.value === "prioritas") {
+          const urutan = { Tinggi: 1, Sedang: 2, Rendah: 3 };
+          filteredTasks.sort((a, b) => urutan[a.priority] - urutan[b.priority]);
+        }
 
     if (filteredTasks.length === 0) {
 
@@ -314,6 +344,33 @@ function updateStatistics() {
     completedTasks.textContent = completed;
     pendingTasks.textContent = pending;
 }
+
+// =================================
+// FILTER KATEGORI, PRIORITAS, URUTAN
+// =================================
+
+[filterCategory, filterPriority, sortTasks].forEach(element => {
+    element.addEventListener("change", renderTasks);
+});
+
+// =================================
+// DARK MODE
+// =================================
+
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+applyTheme(localStorage.getItem("theme") || "light");
+
+themeToggle.addEventListener("click", function() {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
 
 // =================================
 // INITIALIZE APPLICATION
