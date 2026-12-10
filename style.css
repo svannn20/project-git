@@ -307,6 +307,23 @@ button, input, select {
     color: white;
 }
 
+.filter-extra {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-extra select {
+    border: 1px solid #e3e4ec;
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: white;
+    color: #252b42;
+    font-size: 12px;
+    cursor: pointer;
+}
+
 /* TASK ITEM */
 .task-item {
     border: 1px solid #eeeeF3;

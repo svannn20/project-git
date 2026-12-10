@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow - Task Management</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark.css">
 </head>
 <body>
 
@@ -48,6 +49,7 @@
                 </div>
 
                 <div class="profile">
+                    <button type="button" class="theme-toggle" id="theme-toggle" title="Ubah tema">🌙</button>
                     <div class="avatar">U</div>
                     <span>My Account</span>
                 </div>
@@ -164,6 +166,28 @@
                     <button class="filter-btn" data-filter="Selesai">
                         Selesai
                     </button>
+                </div>
+
+                <div class="filter-extra">
+                    <select id="filter-category">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Pekerjaan">Pekerjaan</option>
+                        <option value="Belajar">Belajar</option>
+                        <option value="Pribadi">Pribadi</option>
+                    </select>
+
+                    <select id="filter-priority">
+                        <option value="Semua">Semua Prioritas</option>
+                        <option value="Tinggi">Tinggi</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Rendah">Rendah</option>
+                    </select>
+
+                    <select id="sort-tasks">
+                        <option value="awal">Urutan Awal</option>
+                        <option value="deadline">Deadline Terdekat</option>
+                        <option value="prioritas">Prioritas Tertinggi</option>
+                    </select>
                 </div>
 
                 <div id="task-list-container">
