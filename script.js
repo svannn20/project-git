@@ -347,6 +347,72 @@ if (themeToggle) {
     });
 }
 
+const ACTIVITY_KEY = "taskflow_activities";
+const activityListContainer = document.getElementById("activity-list-container");
+const clearActivityBtn = document.getElementById("clear-activity-btn");
+
+function loadActivities() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(ACTIVITY_KEY));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveActivities(logs) {
+    localStorage.setItem(ACTIVITY_KEY, JSON.stringify(logs.slice(0, 20)));
+}
+
+function addActivity(message) {
+    const logs = loadActivities();
+    logs.unshift({
+        id: Date.now() + Math.random(),
+        message,
+        time: new Date().toLocaleString("id-ID")
+    });
+    saveActivities(logs);
+    renderActivities();
+}
+
+function renderActivities() {
+    if (!activityListContainer) return;
+
+    const logs = loadActivities();
+    activityListContainer.innerHTML = "";
+
+    if (logs.length === 0) {
+        activityListContainer.innerHTML = `
+            <div class="empty-state">
+                Belum ada aktivitas tercatat.
+            </div>
+        `;
+        return;
+    }
+
+    logs.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "activity-item";
+
+        const text = document.createElement("p");
+        text.textContent = item.message;
+
+        const time = document.createElement("span");
+        time.className = "activity-time";
+        time.textContent = item.time;
+
+        row.append(text, time);
+        activityListContainer.appendChild(row);
+    });
+}
+
+if (clearActivityBtn) {
+    clearActivityBtn.addEventListener("click", function () {
+        localStorage.removeItem(ACTIVITY_KEY);
+        renderActivities();
+    });
+}
+
 // INITIALIZE APPLICATION
 updateStatistics();
 renderTasks();
